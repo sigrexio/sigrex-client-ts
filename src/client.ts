@@ -17,6 +17,7 @@ import { SignalLogsService } from './services/signalLogs.js';
 import { TransactionLogsService } from './services/transactionLogs.js';
 import { DataLogsService } from './services/dataLogs.js';
 import { ErrorLogsService } from './services/errorLogs.js';
+import { AgentsService } from './services/agents.js';
 
 export interface SigrexClientOptions {
   /**
@@ -102,6 +103,8 @@ export class SigrexBaseClient {
     body?: TBody;
   }): Promise<TResponse> {
     const methodUpper = req.method.toUpperCase();
+    // The API checks a POST or PUT signature over its JSON body, so one without a body sends an empty object
+    const body = req.body ?? (methodUpper === 'POST' || methodUpper === 'PUT' ? {} : undefined);
     const timestamp = Math.floor(Date.now() / 1000).toString();
 
     // 1. Construct URL and Query Parameters
@@ -120,8 +123,8 @@ export class SigrexBaseClient {
     // 3. Generate Message Payload and Signature
     let signature: string;
     if (this.options.signer) {
-      const hasBody = (methodUpper === 'POST' || methodUpper === 'PUT') && req.body !== undefined && req.body !== null;
-      const bodyStr = hasBody ? JSON.stringify(req.body) : '';
+      const hasBody = methodUpper === 'POST' || methodUpper === 'PUT';
+      const bodyStr = hasBody ? JSON.stringify(body) : '';
       const message = methodUpper + signaturePath + bodyStr + timestamp;
       signature = await this.options.signer(message);
     } else if (this.options.apiSecret) {
@@ -130,7 +133,7 @@ export class SigrexBaseClient {
         methodUpper,
         signaturePath,
         timestamp,
-        req.body
+        body
       );
     } else {
       throw new Error('Either apiSecret or a custom signer function must be provided.');
@@ -143,7 +146,7 @@ export class SigrexBaseClient {
       'signature': signature,
     };
 
-    if (req.body !== undefined && req.body !== null) {
+    if (body !== undefined) {
       headers['Content-Type'] = 'application/json';
     }
 
@@ -153,8 +156,8 @@ export class SigrexBaseClient {
       headers,
     };
 
-    if (req.body !== undefined && req.body !== null) {
-      fetchOptions.body = JSON.stringify(req.body);
+    if (body !== undefined) {
+      fetchOptions.body = JSON.stringify(body);
     }
 
     const response = await this.options.fetch(url.toString(), fetchOptions);
@@ -178,6 +181,8 @@ export class SigrexBaseClient {
 export class SigrexClient extends SigrexBaseClient {
   public exchanges = new ExchangesService(this);
   
+  public agents = new AgentsService(this);
+
   public strategies = {
     llmSessions: new LlmSessionsService(this),
     reactions: {

@@ -93,6 +93,60 @@ const groups = {
     prefix: '/api/v2/log/error',
     className: 'ErrorLogsService',
     fileName: 'errorLogs.ts'
+  },
+  agents: {
+    prefix: '/api/v2/agents',
+    className: 'AgentsService',
+    fileName: 'agents.ts',
+    // Bodies the spec doesn't require (a reason, a mandate version) are optional arguments
+    optionalBodies: true,
+    // Add the operation's description and its warning to the method's comment
+    fullDocs: true,
+    // Agent routes nest too deep for the naming rules below, so every method that isn't plain CRUD is named here
+    methodNames: {
+      'get /folder': 'listFolder',
+      'post /folder': 'createFolder',
+      'get /folder/root': 'listFolderRoot',
+      'get /folder/{id}': 'getFolder',
+      'put /folder/{id}': 'updateFolder',
+      'delete /folder/{id}': 'deleteFolder',
+      'post /{id}/start': 'start',
+      'post /{id}/stop': 'stop',
+      'get /{id}/messages': 'listMessages',
+      'post /{id}/messages': 'sendMessage',
+      'get /{id}/messages/{messageId}/steps': 'listMessageSteps',
+      'get /{id}/run': 'getRun',
+      'post /{id}/run/stop': 'stopRun',
+      'put /{id}/mandate': 'updateMandate',
+      'get /{id}/mandate/versions': 'listMandateVersions',
+      'get /{id}/changes': 'listChanges',
+      'post /{id}/changes/{changeId}/accept': 'acceptChange',
+      'post /{id}/changes/{changeId}/reject': 'rejectChange',
+      'get /{id}/data-webhooks': 'listDataWebhooks',
+      'put /{id}/data-webhooks/{hookId}': 'updateDataWebhook',
+      'get /{id}/orders': 'listOrders',
+      'post /{id}/orders/{orderId}/approve': 'approveOrder',
+      'post /{id}/orders/{orderId}/reject': 'rejectOrder',
+      'get /{id}/positions': 'listPositions',
+      'get /{id}/risk': 'getRisk',
+      'get /{id}/results': 'getResults',
+      'get /{id}/playbook': 'getPlaybook',
+      'post /{id}/playbook/{versionId}/accept': 'acceptPlaybook',
+      'post /{id}/playbook/{versionId}/reject': 'rejectPlaybook',
+      'get /{id}/strategies': 'listStrategies',
+      'get /{id}/strategies/{strategyId}': 'getStrategy',
+      'delete /{id}/strategies/{strategyId}': 'deleteStrategy',
+      'post /{id}/strategies/{strategyId}/start': 'startStrategy',
+      'post /{id}/strategies/{strategyId}/stop': 'stopStrategy',
+      'post /{id}/strategies/{strategyId}/versions/{versionId}/accept': 'acceptStrategyVersion',
+      'post /{id}/strategies/{strategyId}/versions/{versionId}/reject': 'rejectStrategyVersion',
+      'get /{id}/wakes': 'listWakes',
+      'post /{id}/wakes/{wakeId}/confirm': 'confirmWake',
+      'post /{id}/wakes/{wakeId}/cancel': 'cancelWake',
+      'get /{id}/events': 'listEvents',
+      'get /{id}/storage': 'getStorage',
+      'delete /{id}/storage': 'clearStorage'
+    }
   }
 };
 
@@ -131,6 +185,7 @@ for (const apiPath of allPaths) {
 for (const [groupKey, group] of Object.entries(groups)) {
   const groupPaths = pathsByGroup[groupKey];
   const methodsCode = [];
+  const usedNames = new Set();
 
   for (const apiPath of groupPaths) {
     const pathObj = spec.paths[apiPath];
@@ -226,6 +281,21 @@ for (const [groupKey, group] of Object.entries(groups)) {
       // Format method name
       methodName = methodName.charAt(0).toLowerCase() + methodName.slice(1);
 
+      if (group.methodNames) {
+        const isCrud = ['/', '/usage', '/{id}'].includes(relativePath);
+        const named = group.methodNames[`${httpMethod} ${relativePath}`];
+        if (!named && !isCrud) {
+          throw new Error(`Name ${httpMethod.toUpperCase()} ${apiPath} in methodNames of ${groupKey}`);
+        }
+        methodName = named || methodName;
+      }
+
+      // A second method of the same name would silently replace the first
+      if (usedNames.has(methodName)) {
+        throw new Error(`${group.className}.${methodName} is generated twice (${httpMethod.toUpperCase()} ${apiPath})`);
+      }
+      usedNames.add(methodName);
+
       // Extract path parameters
       const pathParams = [];
       const matches = apiPath.match(/\{([^}]+)\}/g);
@@ -258,7 +328,8 @@ for (const [groupKey, group] of Object.entries(groups)) {
       }
 
       if (hasBody) {
-        args.push(`body: NonNullable<paths['${apiPath}']['${httpMethod}']['requestBody']>['content']['application/json']`);
+        const bodyOptional = group.optionalBodies && !opObj.requestBody.required ? '?' : '';
+        args.push(`body${bodyOptional}: NonNullable<paths['${apiPath}']['${httpMethod}']['requestBody']>['content']['application/json']`);
       }
 
       if (hasQuery) {
@@ -275,15 +346,24 @@ for (const [groupKey, group] of Object.entries(groups)) {
       // Return Type
       const has200 = opObj.responses['200'] && opObj.responses['200'].content && opObj.responses['200'].content['application/json'];
       const has201 = opObj.responses['201'] && opObj.responses['201'].content && opObj.responses['201'].content['application/json'];
+      const has202 = opObj.responses['202'] && opObj.responses['202'].content && opObj.responses['202'].content['application/json'];
       let returnType = 'any';
       if (has200) {
         returnType = `paths['${apiPath}']['${httpMethod}']['responses']['200']['content']['application/json']`;
       } else if (has201) {
         returnType = `paths['${apiPath}']['${httpMethod}']['responses']['201']['content']['application/json']`;
+      } else if (has202) {
+        returnType = `paths['${apiPath}']['${httpMethod}']['responses']['202']['content']['application/json']`;
+      } else if (opObj.responses['204']) {
+        returnType = 'void';
       }
 
       // Generate description
-      const desc = opObj.summary || opObj.description || `Endpoint: ${httpMethod.toUpperCase()} ${apiPath}`;
+      let desc = opObj.summary || opObj.description || `Endpoint: ${httpMethod.toUpperCase()} ${apiPath}`;
+      if (group.fullDocs) {
+        if (opObj.summary && opObj.description) desc += `\n   *\n   * ${opObj.description}`;
+        if (opObj['x-mcp-warning']) desc += `\n   *\n   * WARNING: ${opObj['x-mcp-warning']}`;
+      }
 
       methodsCode.push(`
   /**

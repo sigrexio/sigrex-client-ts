@@ -142,18 +142,70 @@ Exposes LLM Sessions, Code Strategies, and Reactions (both LLM and Code).
   - `client.strategies.reactions.code.list()`
   - `client.strategies.reactions.code.create(body)`
 
-### 3. Signal Bots
+### 3. Agents
+
+Exposes AI agents that trade on their own within a **mandate**: what they may trade, how much they may risk and when they have to ask you. Agents are in beta. On `paper` they trade with simulated money; on `live` they place **real orders**.
+
+- **Agent**:
+  - `client.agents.list()`, `client.agents.create(body)`, `client.agents.get(id)`
+  - `client.agents.update(id, body)` (Name, LLM and folder), `client.agents.delete(id)`
+  - `client.agents.getUsage()` (What your plan still allows)
+  - `client.agents.start(id, { mandateVersion })`, `client.agents.stop(id, { closeAll, reason })`
+- **Folders**:
+  - `client.agents.listFolder()`, `client.agents.listFolderRoot()` (The agents in no folder), `client.agents.getFolder(id)` (With its agents)
+  - `client.agents.createFolder({ name })`, `client.agents.updateFolder(id, { name })`, `client.agents.deleteFolder(id)` (Only an empty one)
+  - Move an agent with `client.agents.update(id, { folderId })`; `null` takes it out of its folder
+- **Chat**:
+  - `client.agents.sendMessage(id, { prompt, timezone })` (Queued: the reply arrives in the chat)
+  - `client.agents.getRun(id)`, `client.agents.stopRun(id)`
+  - `client.agents.listMessages(id, { before, limit })`, `client.agents.listMessageSteps(id, messageId)`
+- **Mandate**:
+  - `client.agents.updateMandate(id, { mandate, mandateVersion, reason })`, `client.agents.listMandateVersions(id)`
+  - `client.agents.listChanges(id, { status })`, `client.agents.acceptChange(id, changeId)`, `client.agents.rejectChange(id, changeId, { reason })`
+  - `client.agents.listDataWebhooks(id)`, `client.agents.updateDataWebhook(id, hookId, { on })`
+- **Orders & Positions**:
+  - `client.agents.listOrders(id, { status })`, `client.agents.approveOrder(id, orderId)`, `client.agents.rejectOrder(id, orderId, { reason })`
+  - `client.agents.listPositions(id, { status })`, `client.agents.getRisk(id)`, `client.agents.getResults(id)`
+- **Playbook**: `client.agents.getPlaybook(id)`, `client.agents.acceptPlaybook(id, versionId)`, `client.agents.rejectPlaybook(id, versionId)`
+- **Code Strategies**:
+  - `client.agents.listStrategies(id)`, `client.agents.getStrategy(id, strategyId)`, `client.agents.deleteStrategy(id, strategyId)`
+  - `client.agents.startStrategy(id, strategyId)`, `client.agents.stopStrategy(id, strategyId, { reason })`
+  - `client.agents.acceptStrategyVersion(id, strategyId, versionId)`, `client.agents.rejectStrategyVersion(id, strategyId, versionId, { reason })`
+- **Wake-ups**: `client.agents.listWakes(id, { all: '1' })`, `client.agents.confirmWake(id, wakeId)`, `client.agents.cancelWake(id, wakeId)`
+- **Activity & Memory**: `client.agents.listEvents(id, { before, limit })`, `client.agents.getStorage(id)`, `client.agents.clearStorage(id)`
+
+```typescript
+// Example: Set up an agent by talking to it, then start it on the mandate you checked
+const agent = await client.agents.create({ name: 'BTC agent', llmApiKeyId: 7 });
+
+await client.agents.sendMessage(agent.id!, {
+  prompt: 'Trade BTC only, on paper. Max €500 at risk. Stop if I lose €100 in a day. Ask me above €200 per trade.',
+  timezone: 'Europe/Berlin',
+});
+
+// Wait for the reply, then read what it drafted
+while ((await client.agents.getRun(agent.id!)).running) {
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+}
+const { mandate, mandateVersion } = await client.agents.get(agent.id!);
+console.log(mandate?.mode, mandate?.risk);
+
+// It trades on its own from here on
+await client.agents.start(agent.id!, { mandateVersion });
+```
+
+### 4. Signal Bots
 
 - **CEX Bots**: `client.bots.cex.list()`, `client.bots.cex.create()`, etc.
 - **DEX Bots**: `client.bots.dex.list()`, `client.bots.dex.create()`, etc.
 - **Prediction Bots**: `client.bots.prediction.list()`, `client.bots.prediction.create()`, etc.
 
-### 4. Webhooks
+### 5. Webhooks
 
 - **Bot Hooks**: `client.webhooks.bot.list()`, `client.webhooks.bot.create()`, etc.
 - **Data Hooks**: `client.webhooks.data.list()`, `client.webhooks.data.create()`, etc.
 
-### 5. API Keys Management
+### 6. API Keys Management
 
 Exposes key endpoints for managing third-party LLM and CEX keys securely.
 
@@ -161,7 +213,7 @@ Exposes key endpoints for managing third-party LLM and CEX keys securely.
 - **LLM Keys**: `client.apiKeys.llm.list()`, `client.apiKeys.llm.create()`, etc.
 - **Prediction Keys**: `client.apiKeys.prediction.list()`, `client.apiKeys.prediction.create()`, etc.
 
-### 6. Account
+### 7. Account
 
 Exposes the authenticated user's account and friendships.
 
@@ -172,7 +224,7 @@ Exposes the authenticated user's account and friendships.
 
 `status` is one of `'pending' | 'accepted' | 'rejected'`; `side` is one of `'sent' | 'received' | 'both'`.
 
-### 7. Logs
+### 8. Logs
 
 Exposes signal, transaction, data, and error logs. Every method except `get(id)` is paginated: `page` (starting at 1) and `limit` are required (`limit` is capped at 100), and the response is `{ total, data }`.
 
@@ -194,7 +246,7 @@ Exposes signal, transaction, data, and error logs. Every method except `get(id)`
   - `client.logs.error.list({ page, limit })`
   - `client.logs.error.listBySourceAndId(source, id, { page, limit })`
   - `client.logs.error.get(id)`
-  - `source`: `'llm-session' | 'code-strategy' | 'llm-reaction' | 'code-reaction' | 'data-hook' | 'bot-hook' | 'invoice'`
+  - `source`: `'llm-session' | 'code-strategy' | 'llm-reaction' | 'code-reaction' | 'data-hook' | 'bot-hook' | 'invoice' | 'cex-signal-bot' | 'dex-signal-bot' | 'prediction-signal-bot'`
 
 ```typescript
 // Example: Page through the signal logs of an LLM session
