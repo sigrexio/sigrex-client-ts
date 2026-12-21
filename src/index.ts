@@ -23,3 +23,4 @@ export { SignalLogsService } from './services/signalLogs.js';
 export { TransactionLogsService } from './services/transactionLogs.js';
 export { DataLogsService } from './services/dataLogs.js';
 export { ErrorLogsService } from './services/errorLogs.js';
+export { AgentsService } from './services/agents.js';

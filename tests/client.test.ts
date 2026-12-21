@@ -251,3 +251,105 @@ test('Webhook share routes', async (t) => {
     });
   }
 });
+
+test('Agents routes', async (t) => {
+  const requests: { url: string; options: any }[] = [];
+
+  const mockFetch = (async (url: string, options: any) => {
+    requests.push({ url, options });
+    return {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      headers: new Map([['content-type', 'application/json']]),
+      json: async () => ({})
+    } as any;
+  }) as typeof fetch;
+
+  const { agents } = new SigrexClient({ apiKey: 'test-api-key', apiSecret: 'test-api-secret', fetch: mockFetch });
+  const mandate = {} as any;
+
+  // method name -> call, request, body
+  const cases: [keyof typeof agents, () => Promise<unknown>, string, string?][] = [
+    ['list', () => agents.list(), 'GET /api/v2/agents'],
+    ['create', () => agents.create({ name: 'BTC', llmApiKeyId: 7 }), 'POST /api/v2/agents', '{"name":"BTC","llmApiKeyId":7}'],
+    ['getUsage', () => agents.getUsage(), 'GET /api/v2/agents/usage'],
+    ['listFolder', () => agents.listFolder(), 'GET /api/v2/agents/folder'],
+    ['createFolder', () => agents.createFolder({ name: 'swing' }), 'POST /api/v2/agents/folder', '{"name":"swing"}'],
+    ['listFolderRoot', () => agents.listFolderRoot(), 'GET /api/v2/agents/folder/root'],
+    ['getFolder', () => agents.getFolder(2), 'GET /api/v2/agents/folder/2'],
+    ['updateFolder', () => agents.updateFolder(2, { name: 'trend' }), 'PUT /api/v2/agents/folder/2', '{"name":"trend"}'],
+    ['deleteFolder', () => agents.deleteFolder(2), 'DELETE /api/v2/agents/folder/2'],
+    ['get', () => agents.get(5), 'GET /api/v2/agents/5'],
+    ['update', () => agents.update(5, { name: 'ETH', folderId: 2 }), 'PUT /api/v2/agents/5', '{"name":"ETH","folderId":2}'],
+    ['delete', () => agents.delete(5), 'DELETE /api/v2/agents/5'],
+    ['start', () => agents.start(5, { mandateVersion: 3 }), 'POST /api/v2/agents/5/start', '{"mandateVersion":3}'],
+    ['stop', () => agents.stop(5, { closeAll: true }), 'POST /api/v2/agents/5/stop', '{"closeAll":true}'],
+    ['listMessages', () => agents.listMessages(5, { before: 90, limit: 20 }), 'GET /api/v2/agents/5/messages?before=90&limit=20'],
+    ['sendMessage', () => agents.sendMessage(5, { prompt: 'Be more patient' }), 'POST /api/v2/agents/5/messages', '{"prompt":"Be more patient"}'],
+    ['listMessageSteps', () => agents.listMessageSteps(5, 91), 'GET /api/v2/agents/5/messages/91/steps'],
+    ['getRun', () => agents.getRun(5), 'GET /api/v2/agents/5/run'],
+    ['stopRun', () => agents.stopRun(5), 'POST /api/v2/agents/5/run/stop', '{}'],
+    ['updateMandate', () => agents.updateMandate(5, { mandate, reason: 'Less risk' }), 'PUT /api/v2/agents/5/mandate', '{"mandate":{},"reason":"Less risk"}'],
+    ['listMandateVersions', () => agents.listMandateVersions(5), 'GET /api/v2/agents/5/mandate/versions'],
+    ['listChanges', () => agents.listChanges(5, { status: 'pending' }), 'GET /api/v2/agents/5/changes?status=pending'],
+    ['acceptChange', () => agents.acceptChange(5, 'c1'), 'POST /api/v2/agents/5/changes/c1/accept', '{}'],
+    ['rejectChange', () => agents.rejectChange(5, 'c1', { reason: 'No' }), 'POST /api/v2/agents/5/changes/c1/reject', '{"reason":"No"}'],
+    ['listDataWebhooks', () => agents.listDataWebhooks(5), 'GET /api/v2/agents/5/data-webhooks'],
+    ['updateDataWebhook', () => agents.updateDataWebhook(5, 12, { on: true }), 'PUT /api/v2/agents/5/data-webhooks/12', '{"on":true}'],
+    ['listOrders', () => agents.listOrders(5, { status: 'pending_approval' }), 'GET /api/v2/agents/5/orders?status=pending_approval'],
+    ['approveOrder', () => agents.approveOrder(5, 'o1'), 'POST /api/v2/agents/5/orders/o1/approve', '{}'],
+    ['rejectOrder', () => agents.rejectOrder(5, 'o1'), 'POST /api/v2/agents/5/orders/o1/reject', '{}'],
+    ['listPositions', () => agents.listPositions(5, { status: 'open' }), 'GET /api/v2/agents/5/positions?status=open'],
+    ['getRisk', () => agents.getRisk(5), 'GET /api/v2/agents/5/risk'],
+    ['getResults', () => agents.getResults(5), 'GET /api/v2/agents/5/results'],
+    ['getPlaybook', () => agents.getPlaybook(5), 'GET /api/v2/agents/5/playbook'],
+    ['acceptPlaybook', () => agents.acceptPlaybook(5, 8), 'POST /api/v2/agents/5/playbook/8/accept', '{}'],
+    ['rejectPlaybook', () => agents.rejectPlaybook(5, 8), 'POST /api/v2/agents/5/playbook/8/reject', '{}'],
+    ['listStrategies', () => agents.listStrategies(5), 'GET /api/v2/agents/5/strategies'],
+    ['getStrategy', () => agents.getStrategy(5, 40), 'GET /api/v2/agents/5/strategies/40'],
+    ['deleteStrategy', () => agents.deleteStrategy(5, 40), 'DELETE /api/v2/agents/5/strategies/40'],
+    ['startStrategy', () => agents.startStrategy(5, 40), 'POST /api/v2/agents/5/strategies/40/start', '{}'],
+    ['stopStrategy', () => agents.stopStrategy(5, 40), 'POST /api/v2/agents/5/strategies/40/stop', '{}'],
+    ['acceptStrategyVersion', () => agents.acceptStrategyVersion(5, 40, 2), 'POST /api/v2/agents/5/strategies/40/versions/2/accept', '{}'],
+    ['rejectStrategyVersion', () => agents.rejectStrategyVersion(5, 40, 2, { reason: 'No' }), 'POST /api/v2/agents/5/strategies/40/versions/2/reject', '{"reason":"No"}'],
+    ['listWakes', () => agents.listWakes(5, { all: '1' }), 'GET /api/v2/agents/5/wakes?all=1'],
+    ['confirmWake', () => agents.confirmWake(5, 'w1'), 'POST /api/v2/agents/5/wakes/w1/confirm', '{}'],
+    ['cancelWake', () => agents.cancelWake(5, 'w1'), 'POST /api/v2/agents/5/wakes/w1/cancel', '{}'],
+    ['listEvents', () => agents.listEvents(5, { limit: 10 }), 'GET /api/v2/agents/5/events?limit=10'],
+    ['getStorage', () => agents.getStorage(5), 'GET /api/v2/agents/5/storage'],
+    ['clearStorage', () => agents.clearStorage(5), 'DELETE /api/v2/agents/5/storage'],
+  ];
+
+  await t.test('covers every method', () => {
+    const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(agents)).filter((name) => name !== 'constructor');
+    assert.deepStrictEqual(cases.map(([name]) => name as string).sort(), methods.sort());
+  });
+
+  for (const [name, call, request, body] of cases) {
+    await t.test(`agents.${name} should ${request}`, async () => {
+      await call();
+      const { url, options } = requests[requests.length - 1];
+      const path = url.replace('https://api.sigrex.io', '');
+      assert.strictEqual(`${options.method} ${path}`, request);
+      assert.strictEqual(options.body, body);
+      // The API signs what it parsed, so a POST without a body is signed and sent as {}
+      const expected = crypto
+        .createHmac('sha256', 'test-api-secret')
+        .update(options.method + path + (body ?? '') + options.headers['timestamp'])
+        .digest('hex');
+      assert.strictEqual(options.headers['signature'], expected);
+    });
+  }
+
+  await t.test('should give a custom signer the same {} body', async () => {
+    let signed = '';
+    const client = new SigrexClient({
+      apiKey: 'test-api-key',
+      signer: (message) => { signed = message; return 'signature'; },
+      fetch: mockFetch
+    });
+    await client.agents.approveOrder(5, 'o1');
+    assert.ok(signed.startsWith('POST/api/v2/agents/5/orders/o1/approve{}'));
+  });
+});
