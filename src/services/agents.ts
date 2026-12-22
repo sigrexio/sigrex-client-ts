@@ -35,7 +35,7 @@ export class AgentsService {
   /**
    * Get what your agents may still create
    *
-   * Code strategies are shared between you and your agents under your plan; price wake-ups share your plan's price alerts.
+   * Code strategies are shared between you and your agents under your plan; price wake-ups share your plan's price alerts. Your agents' limit orders have a limit of their own.
    */
   async getUsage(): Promise<paths['/api/v2/agents/usage']['get']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/usage']['get']['responses']['200']['content']['application/json']>({
@@ -160,9 +160,9 @@ export class AgentsService {
   /**
    * Delete an agent
    *
-   * It stops, and what it left waiting is cancelled, its stop orders included. Its positions stay open at the exchange: stop it with closeAll first to close them.
+   * It stops, and what it left waiting is cancelled, its stop orders included. The agents it created are deleted with it: take one out of the team first to keep it. Their positions stay open at the exchange: stop it with closeAll first to close them.
    *
-   * WARNING: positions the agent holds stay open at the exchange WITHOUT their stop orders. Stop it with closeAll first to close them.
+   * WARNING: the agents it created are deleted too, and all their positions stay open at the exchange WITHOUT their stop orders. Stop it with closeAll first to close them.
    */
   async delete(id: string | number): Promise<paths['/api/v2/agents/{id}']['delete']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/{id}']['delete']['responses']['200']['content']['application/json']>({
@@ -177,7 +177,7 @@ export class AgentsService {
   /**
    * Start an agent
    *
-   * Sets it to work under its current mandate, from a draft or any stopped, halted or expired status. Send the mandateVersion you looked at: if the agent drafted another one since, nothing starts. A loss limit still reached is raised in the mandate first.
+   * Sets it to work under its current mandate, from a draft or any stopped, halted or expired status. Send the mandateVersion you looked at: if the agent drafted another one since, nothing starts. A loss limit still reached is raised in the mandate first. The agents it created that stopped with it start too.
    *
    * WARNING: the agent then trades ON ITS OWN within its mandate; in live mode this trades with REAL funds.
    */
@@ -194,9 +194,9 @@ export class AgentsService {
   /**
    * Stop an agent
    *
-   * It opens nothing more until you start it again: its run ends, its approvals are withdrawn, its code strategies and wake-ups wait. Stop orders on its positions stay on. closeAll also closes every position it holds, also on an agent that is already stopped.
+   * It opens nothing more until you start it again: its run ends, its approvals and waiting limit orders are cancelled, its code strategies and wake-ups wait. Stop orders on its positions stay on. closeAll also closes every position it holds, also on an agent that is already stopped. The agents it created stop with it, with the same closeAll.
    *
-   * WARNING: with closeAll it closes every position the agent holds at market.
+   * WARNING: with closeAll it closes every position the agent and the ones it created hold, at market.
    */
   async stop(id: string | number, body?: NonNullable<paths['/api/v2/agents/{id}/stop']['post']['requestBody']>['content']['application/json']): Promise<paths['/api/v2/agents/{id}/stop']['post']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/{id}/stop']['post']['responses']['200']['content']['application/json']>({
@@ -303,6 +303,70 @@ export class AgentsService {
       
 
   /**
+   * Get an agent's team
+   *
+   * The agents it works with: they see each other, write to each other, can wake each other, and trade together as you set it.
+   */
+  async getTeam(id: string | number): Promise<paths['/api/v2/agents/{id}/team']['get']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/team']['get']['responses']['200']['content']['application/json']>({
+      method: 'GET',
+      path: `/api/v2/agents/${id}/team`,
+      
+      
+    });
+  }
+      
+
+  /**
+   * Change how a team trades
+   *
+   * For the whole team, on top of each agent's own mandate. An agent that may no longer open positions can still close the ones it holds.
+   *
+   * WARNING: this can let more agents of the team open positions, or raise what they may risk together; in live mode with REAL funds.
+   */
+  async updateTeam(id: string | number, body: NonNullable<paths['/api/v2/agents/{id}/team']['put']['requestBody']>['content']['application/json']): Promise<paths['/api/v2/agents/{id}/team']['put']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/team']['put']['responses']['200']['content']['application/json']>({
+      method: 'PUT',
+      path: `/api/v2/agents/${id}/team`,
+      body,
+      
+    });
+  }
+      
+
+  /**
+   * Add an agent to a team
+   *
+   * The first one makes the team, with one trader: this agent, or the one that holds positions already. Up to 5 agents; an agent is in one team at most.
+   */
+  async addTeammate(id: string | number, agentId: string | number): Promise<paths['/api/v2/agents/{id}/team/members/{agentId}']['put']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/team/members/{agentId}']['put']['responses']['200']['content']['application/json']>({
+      method: 'PUT',
+      path: `/api/v2/agents/${id}/team/members/${agentId}`,
+      
+      
+    });
+  }
+      
+
+  /**
+   * Take an agent out of a team
+   *
+   * agentId can be the agent itself. The team ends when one agent is left. When the trader leaves, nobody opens positions until you choose another. The agents it created go with it, as a team of their own; one that was created by another agent becomes yours, within its own mandate only.
+   *
+   * WARNING: outside the team an agent trades within its own mandate alone: a shared limit, or not being the trader, no longer holds it back.
+   */
+  async removeTeammate(id: string | number, agentId: string | number): Promise<paths['/api/v2/agents/{id}/team/members/{agentId}']['delete']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/team/members/{agentId}']['delete']['responses']['200']['content']['application/json']>({
+      method: 'DELETE',
+      path: `/api/v2/agents/${id}/team/members/${agentId}`,
+      
+      
+    });
+  }
+      
+
+  /**
    * Get an agent's mandate history
    *
    * Newest first, up to 50.
@@ -320,7 +384,7 @@ export class AgentsService {
   /**
    * Get the mandate changes an agent proposed
    *
-   * Newest first, up to 50. A change that only makes the mandate stricter may apply on its own, as its autonomy allows; any other waits for you.
+   * Newest first, up to 50. A change that only gives it less freedom may apply on its own, as its autonomy allows; any other waits for you.
    */
   async listChanges(id: string | number, queryParams?: paths['/api/v2/agents/{id}/changes']['get']['parameters']['query']): Promise<paths['/api/v2/agents/{id}/changes']['get']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/{id}/changes']['get']['responses']['200']['content']['application/json']>({
@@ -393,9 +457,41 @@ export class AgentsService {
       
 
   /**
+   * Get the Bot Webhooks an agent sends its trades to
+   *
+   * All your Bot Webhooks; on marks the ones that get this agent's live trades as signals. The agent trades on its own connection either way.
+   */
+  async listBotWebhooks(id: string | number): Promise<paths['/api/v2/agents/{id}/bot-webhooks']['get']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/bot-webhooks']['get']['responses']['200']['content']['application/json']>({
+      method: 'GET',
+      path: `/api/v2/agents/${id}/bot-webhooks`,
+      
+      
+    });
+  }
+      
+
+  /**
+   * Attach a Bot Webhook to an agent, or remove it
+   *
+   * Every live trade of the agent is then sent there once it filled: BUY or SELL when it opens or adds to a position, and the opposite when the position is closed completely, by a stop-loss or take-profit too. Partial closes and paper trades aren't sent.
+   *
+   * WARNING: the signal bots connected to this webhook, those of people it is shared with included, trade REAL money on the agent's signals.
+   */
+  async updateBotWebhook(id: string | number, hookId: string | number, body: NonNullable<paths['/api/v2/agents/{id}/bot-webhooks/{hookId}']['put']['requestBody']>['content']['application/json']): Promise<paths['/api/v2/agents/{id}/bot-webhooks/{hookId}']['put']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/bot-webhooks/{hookId}']['put']['responses']['200']['content']['application/json']>({
+      method: 'PUT',
+      path: `/api/v2/agents/${id}/bot-webhooks/${hookId}`,
+      body,
+      
+    });
+  }
+      
+
+  /**
    * Get an agent's orders
    *
-   * Newest first. Orders waiting for you have the status pending_approval.
+   * Newest first, up to 100. pending_approval waits for you, resting is a limit order that waits for its price.
    */
   async listOrders(id: string | number, queryParams?: paths['/api/v2/agents/{id}/orders']['get']['parameters']['query']): Promise<paths['/api/v2/agents/{id}/orders']['get']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/{id}/orders']['get']['responses']['200']['content']['application/json']>({
@@ -410,7 +506,7 @@ export class AgentsService {
   /**
    * Approve an order
    *
-   * The agent places it. Its mandate is checked again then, so an approval can't get past a halt or a limit reached meanwhile.
+   * The agent places it, or sets it when it is a limit order. Its mandate is checked again then, so an approval can't get past a halt or a limit reached meanwhile.
    *
    * WARNING: the order is placed; in live mode this trades with REAL funds.
    */
@@ -438,6 +534,21 @@ export class AgentsService {
       
 
   /**
+   * Cancel a limit order
+   *
+   * One that waits for its price (status resting). The agent is told not to set it again on its own.
+   */
+  async cancelLimitOrder(id: string | number, orderId: string | number): Promise<paths['/api/v2/agents/{id}/orders/{orderId}/cancel']['post']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/orders/{orderId}/cancel']['post']['responses']['200']['content']['application/json']>({
+      method: 'POST',
+      path: `/api/v2/agents/${id}/orders/${orderId}/cancel`,
+      
+      
+    });
+  }
+      
+
+  /**
    * Get an agent's positions
    */
   async listPositions(id: string | number, queryParams?: paths['/api/v2/agents/{id}/positions']['get']['parameters']['query']): Promise<paths['/api/v2/agents/{id}/positions']['get']['responses']['200']['content']['application/json']> {
@@ -446,6 +557,40 @@ export class AgentsService {
       path: `/api/v2/agents/${id}/positions`,
       
       queryParams,
+    });
+  }
+      
+
+  /**
+   * Close an agent's position
+   *
+   * Closes the whole position at the market, whatever state the agent is in. Only what the agent holds is sold, never the rest of the account. Its stop orders and the limit orders on that market are cancelled, a code strategy that trades the market is stopped, and the agent is told not to open it again on its own. The order is placed in the background: closing is true until it filled.
+   *
+   * WARNING: a market order is placed; in live mode this trades with REAL funds.
+   */
+  async closePosition(id: string | number, positionId: string | number): Promise<paths['/api/v2/agents/{id}/positions/{positionId}/close']['post']['responses']['202']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/positions/{positionId}/close']['post']['responses']['202']['content']['application/json']>({
+      method: 'POST',
+      path: `/api/v2/agents/${id}/positions/${positionId}/close`,
+      
+      
+    });
+  }
+      
+
+  /**
+   * Cancel a stop order of an agent's position
+   *
+   * A stop-loss, take-profit or trailing stop the agent set. The agent is told not to set it again on its own. The stop-loss and take-profit in its mandate still count.
+   *
+   * WARNING: without its stop-loss a position can lose more than planned.
+   */
+  async cancelStopOrder(id: string | number, positionId: string | number, stopId: string | number): Promise<paths['/api/v2/agents/{id}/positions/{positionId}/stop-orders/{stopId}']['delete']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/positions/{positionId}/stop-orders/{stopId}']['delete']['responses']['200']['content']['application/json']>({
+      method: 'DELETE',
+      path: `/api/v2/agents/${id}/positions/${positionId}/stop-orders/${stopId}`,
+      
+      
     });
   }
       
@@ -488,6 +633,23 @@ export class AgentsService {
       method: 'GET',
       path: `/api/v2/agents/${id}/playbook`,
       
+      
+    });
+  }
+      
+
+  /**
+   * Publish an agent's playbook
+   *
+   * Gives the playbook a public page on the website, or takes it back. The page always shows the playbook in use, so what the agent changes later is public too. Its parameters, mandate, trades and results stay private.
+   *
+   * WARNING: publishing makes the playbook's text readable by anyone, later changes by the agent included. Ask the user first, and check the text for amounts, account names and secrets.
+   */
+  async publishPlaybook(id: string | number, body: NonNullable<paths['/api/v2/agents/{id}/playbook/public']['put']['requestBody']>['content']['application/json']): Promise<paths['/api/v2/agents/{id}/playbook/public']['put']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/playbook/public']['put']['responses']['200']['content']['application/json']>({
+      method: 'PUT',
+      path: `/api/v2/agents/${id}/playbook/public`,
+      body,
       
     });
   }
@@ -658,6 +820,66 @@ export class AgentsService {
       method: 'POST',
       path: `/api/v2/agents/${id}/wakes/${wakeId}/cancel`,
       
+      
+    });
+  }
+      
+
+  /**
+   * Get what an agent asked to do
+   *
+   * Edits, starts and stops of your LLM Sessions, Reactions and Code Strategies, data for your Data Webhooks, and teammates it creates, starts, stops or changes: what waits for you and what was done. Newest first, up to 50. Only with access.strategies, access.dataWebhooks or access.team in the mandate.
+   */
+  async listRequests(id: string | number, queryParams?: paths['/api/v2/agents/{id}/requests']['get']['parameters']['query']): Promise<paths['/api/v2/agents/{id}/requests']['get']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/requests']['get']['responses']['200']['content']['application/json']>({
+      method: 'GET',
+      path: `/api/v2/agents/${id}/requests`,
+      
+      queryParams,
+    });
+  }
+      
+
+  /**
+   * Get one request with what it changes
+   *
+   * The prompt, code or playbook before and after, the data it sends, or the teammate it creates.
+   */
+  async getRequest(id: string | number, requestId: string | number): Promise<paths['/api/v2/agents/{id}/requests/{requestId}']['get']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/requests/{requestId}']['get']['responses']['200']['content']['application/json']>({
+      method: 'GET',
+      path: `/api/v2/agents/${id}/requests/${requestId}`,
+      
+      
+    });
+  }
+      
+
+  /**
+   * Accept a request
+   *
+   * It is done right away. The answer says how it went: status done, or failed with the reason in result. An edit fails when the text changed since it was asked, a new teammate when the agent's own mandate got narrower.
+   *
+   * WARNING: one of your strategies trades with its OWN settings: none of the agent's limits count for it. A new teammate starts trading right away, within the agent's limits. Look at the request first.
+   */
+  async acceptRequest(id: string | number, requestId: string | number): Promise<paths['/api/v2/agents/{id}/requests/{requestId}/accept']['post']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/requests/{requestId}/accept']['post']['responses']['200']['content']['application/json']>({
+      method: 'POST',
+      path: `/api/v2/agents/${id}/requests/${requestId}/accept`,
+      
+      
+    });
+  }
+      
+
+  /**
+   * Reject a request
+   */
+  async rejectRequest(id: string | number, requestId: string | number, body?: NonNullable<paths['/api/v2/agents/{id}/requests/{requestId}/reject']['post']['requestBody']>['content']['application/json']): Promise<paths['/api/v2/agents/{id}/requests/{requestId}/reject']['post']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/requests/{requestId}/reject']['post']['responses']['200']['content']['application/json']>({
+      method: 'POST',
+      path: `/api/v2/agents/${id}/requests/${requestId}/reject`,
+      body,
       
     });
   }

@@ -346,7 +346,10 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** @example 10 */
+                            /**
+                             * @description How many there are in all
+                             * @example 10
+                             */
                             total?: number;
                         };
                     };
@@ -962,6 +965,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -1006,6 +1010,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -1151,7 +1156,10 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** @example 10 */
+                            /**
+                             * @description How many there are in all
+                             * @example 10
+                             */
                             total?: number;
                         };
                     };
@@ -1767,6 +1775,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -1811,6 +1820,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -1947,7 +1957,10 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** @example 10 */
+                            /**
+                             * @description How many there are in all
+                             * @example 10
+                             */
                             total?: number;
                         };
                     };
@@ -2623,6 +2636,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -2667,6 +2681,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -2803,7 +2818,10 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** @example 10 */
+                            /**
+                             * @description How many there are in all
+                             * @example 10
+                             */
                             total?: number;
                         };
                     };
@@ -3470,6 +3488,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -3514,6 +3533,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -3650,7 +3670,10 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** @example 10 */
+                            /**
+                             * @description How many there are in all
+                             * @example 10
+                             */
                             total?: number;
                         };
                     };
@@ -4147,6 +4170,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -4191,6 +4215,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -4383,7 +4408,10 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** @example 10 */
+                            /**
+                             * @description How many there are in all
+                             * @example 10
+                             */
                             total?: number;
                         };
                     };
@@ -4880,6 +4908,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -4924,6 +4953,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -5069,7 +5099,10 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** @example 10 */
+                            /**
+                             * @description How many there are in all
+                             * @example 10
+                             */
                             total?: number;
                         };
                     };
@@ -5626,6 +5659,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -5670,6 +5704,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -6420,6 +6455,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description User ID to get webhooks shared with */
                     id: string;
                 };
                 cookie?: never;
@@ -6479,6 +6515,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description User ID to get webhooks shared by */
                     id: string;
                 };
                 cookie?: never;
@@ -7191,6 +7228,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description User ID to get data webhooks shared with */
                     id: string;
                 };
                 cookie?: never;
@@ -7250,6 +7288,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description User ID to get data webhooks shared by */
                     id: string;
                 };
                 cookie?: never;
@@ -8044,7 +8083,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["PredictionSignalBot"][];
                         };
                     };
@@ -8392,7 +8433,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["Friend"][];
                         };
                     };
@@ -8451,7 +8494,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["Friend"][];
                         };
                     };
@@ -8507,7 +8552,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["SignalLog"][];
                         };
                     };
@@ -8566,7 +8613,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["SignalLog"][];
                         };
                     };
@@ -8621,7 +8670,7 @@ export interface paths {
                 header?: never;
                 path: {
                     /** @description Signal source */
-                    source: "webhook" | "email" | "telegram" | "llm-session" | "code-strategy" | "llm-reaction" | "code-reaction" | "mcp";
+                    source: "webhook" | "email" | "telegram" | "llm-session" | "code-strategy" | "llm-reaction" | "code-reaction" | "mcp" | "agent";
                 };
                 cookie?: never;
             };
@@ -8634,7 +8683,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["SignalLog"][];
                         };
                     };
@@ -8680,7 +8731,7 @@ export interface paths {
                 header?: never;
                 path: {
                     /** @description Signal source */
-                    source: "webhook" | "email" | "telegram" | "llm-session" | "code-strategy" | "llm-reaction" | "code-reaction" | "mcp";
+                    source: "webhook" | "email" | "telegram" | "llm-session" | "code-strategy" | "llm-reaction" | "code-reaction" | "mcp" | "agent";
                     /** @description Id of the signal source */
                     id: string;
                 };
@@ -8695,7 +8746,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["SignalLog"][];
                         };
                     };
@@ -8751,7 +8804,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["TransactionLog"][];
                         };
                     };
@@ -8814,7 +8869,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["TransactionLog"][];
                         };
                     };
@@ -8930,7 +8987,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["DataLog"][];
                         };
                     };
@@ -8989,7 +9048,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["DataLog"][];
                         };
                     };
@@ -9054,7 +9115,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["ErrorLog"][];
                         };
                     };
@@ -9115,7 +9178,9 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description How many there are in all */
                             total?: number;
+                            /** @description The ones on this page */
                             data?: components["schemas"]["ErrorLog"][];
                         };
                     };
@@ -9307,7 +9372,7 @@ export interface paths {
         };
         /**
          * Get what your agents may still create
-         * @description Code strategies are shared between you and your agents under your plan; price wake-ups share your plan's price alerts.
+         * @description Code strategies are shared between you and your agents under your plan; price wake-ups share your plan's price alerts. Your agents' limit orders have a limit of their own.
          */
         get: {
             parameters: {
@@ -9533,6 +9598,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -9584,6 +9650,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description What was done */
                             message?: string;
                         };
                     };
@@ -9723,7 +9790,7 @@ export interface paths {
         post?: never;
         /**
          * Delete an agent
-         * @description It stops, and what it left waiting is cancelled, its stop orders included. Its positions stay open at the exchange: stop it with closeAll first to close them.
+         * @description It stops, and what it left waiting is cancelled, its stop orders included. The agents it created are deleted with it: take one out of the team first to keep it. Their positions stay open at the exchange: stop it with closeAll first to close them.
          */
         delete: {
             parameters: {
@@ -9785,7 +9852,7 @@ export interface paths {
         put?: never;
         /**
          * Start an agent
-         * @description Sets it to work under its current mandate, from a draft or any stopped, halted or expired status. Send the mandateVersion you looked at: if the agent drafted another one since, nothing starts. A loss limit still reached is raised in the mandate first.
+         * @description Sets it to work under its current mandate, from a draft or any stopped, halted or expired status. Send the mandateVersion you looked at: if the agent drafted another one since, nothing starts. A loss limit still reached is raised in the mandate first. The agents it created that stopped with it start too.
          */
         post: {
             parameters: {
@@ -9840,7 +9907,7 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
-                /** @description Already running, the mandate changed, it has ended, or a loss limit is still reached */
+                /** @description Already running, the mandate changed, it has ended, a loss limit is still reached, or the agent that created it isn't running */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -9870,7 +9937,7 @@ export interface paths {
         put?: never;
         /**
          * Stop an agent
-         * @description It opens nothing more until you start it again: its run ends, its approvals are withdrawn, its code strategies and wake-ups wait. Stop orders on its positions stay on. closeAll also closes every position it holds, also on an agent that is already stopped.
+         * @description It opens nothing more until you start it again: its run ends, its approvals and waiting limit orders are cancelled, its code strategies and wake-ups wait. Stop orders on its positions stay on. closeAll also closes every position it holds, also on an agent that is already stopped. The agents it created stop with it, with the same closeAll.
          */
         post: {
             parameters: {
@@ -9897,6 +9964,15 @@ export interface paths {
                         "application/json": components["schemas"]["Agent"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -9918,6 +9994,15 @@ export interface paths {
                 };
                 429: components["responses"]["RateLimited"];
                 500: components["responses"]["InternalError"];
+                /** @description Stopped, but its positions are still open: the agent service can't be reached. Send it again. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
             };
         };
         delete?: never;
@@ -9961,6 +10046,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentMessage"][];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -10079,6 +10173,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentRunStep"][];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent or message not found */
                 404: {
@@ -10131,6 +10234,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentRun"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -10189,6 +10301,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentRunStopped"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -10233,6 +10354,144 @@ export interface paths {
             };
             requestBody: {
                 content: {
+                    /**
+                     * @example {
+                     *       "mandate": {
+                     *         "mode": "paper",
+                     *         "currency": "EUR",
+                     *         "timezone": "Europe/Berlin",
+                     *         "venues": [
+                     *           {
+                     *             "apiKeyId": 12,
+                     *             "exchange": "binance",
+                     *             "service": "spot",
+                     *             "instruments": {
+                     *               "assets": [
+                     *                 "BTC",
+                     *                 "ETH"
+                     *               ],
+                     *               "symbols": [],
+                     *               "slugs": [],
+                     *               "anyMarket": false
+                     *             },
+                     *             "maxLeverage": null,
+                     *             "prediction": null
+                     *           }
+                     *         ],
+                     *         "autonomy": {
+                     *           "preset": "balanced",
+                     *           "open": {
+                     *             "confirmAbove": 200
+                     *           },
+                     *           "increase": {
+                     *             "confirmAbove": 200
+                     *           },
+                     *           "close": "auto",
+                     *           "stops": "auto",
+                     *           "playbookEdit": "auto",
+                     *           "scheduleWake": "auto",
+                     *           "mandateTighten": "auto",
+                     *           "code": "off",
+                     *           "strategies": "confirm",
+                     *           "team": "confirm",
+                     *           "approvalTtlMinutes": 15
+                     *         },
+                     *         "risk": {
+                     *           "maxAtRisk": 500,
+                     *           "maxDailyLoss": 100,
+                     *           "maxWeeklyLoss": 250,
+                     *           "maxDrawdownFromPeak": 250,
+                     *           "maxPerTrade": 250,
+                     *           "maxPerPosition": 300,
+                     *           "maxAddsPerPosition": 2,
+                     *           "maxOpenPositions": 5,
+                     *           "maxOrdersPerDay": 20,
+                     *           "cooldownSeconds": 300,
+                     *           "pauseAfterConsecutiveLosses": 5,
+                     *           "maxSlippagePct": 1,
+                     *           "stopLossPct": 10,
+                     *           "takeProfitPct": 20,
+                     *           "tradingWindow": {
+                     *             "days": [
+                     *               1,
+                     *               2,
+                     *               3,
+                     *               4,
+                     *               5
+                     *             ],
+                     *             "from": "09:00",
+                     *             "to": "17:00"
+                     *           }
+                     *         },
+                     *         "cadence": {
+                     *           "heartbeatMinutes": 15,
+                     *           "agentWakes": {
+                     *             "enabled": true,
+                     *             "minMinutes": 5,
+                     *             "maxMinutes": 1440,
+                     *             "maxPending": 5,
+                     *             "priceTriggers": true,
+                     *             "dataHookIds": []
+                     *           }
+                     *         },
+                     *         "agentLimits": {
+                     *           "maxRunsPerDay": 96,
+                     *           "maxRunsWithoutUser": 200,
+                     *           "turnTimeoutSeconds": 300
+                     *         },
+                     *         "code": {
+                     *           "maxStrategies": 3,
+                     *           "maxAmount": 100,
+                     *           "wakes": true,
+                     *           "minWakeMinutes": 5
+                     *         },
+                     *         "access": {
+                     *           "strategies": false,
+                     *           "dataWebhooks": false,
+                     *           "team": false
+                     *         },
+                     *         "expiresAt": "2030-12-31T23:59:00+01:00",
+                     *         "onExpiry": "keep",
+                     *         "onHalt": {
+                     *           "closeAll": false
+                     *         },
+                     *         "notify": {
+                     *           "trades": {
+                     *             "push": false,
+                     *             "telegram": false,
+                     *             "email": false
+                     *           },
+                     *           "approvals": {
+                     *             "push": true,
+                     *             "telegram": true,
+                     *             "email": false
+                     *           },
+                     *           "halts": {
+                     *             "push": true,
+                     *             "telegram": true,
+                     *             "email": false
+                     *           },
+                     *           "changes": {
+                     *             "push": false,
+                     *             "telegram": false,
+                     *             "email": false
+                     *           },
+                     *           "dailySummary": {
+                     *             "push": false,
+                     *             "telegram": false,
+                     *             "email": false
+                     *           },
+                     *           "errors": {
+                     *             "push": true,
+                     *             "telegram": true,
+                     *             "email": false
+                     *           }
+                     *         }
+                     *       },
+                     *       "mandateVersion": 3,
+                     *       "reason": "Less risk before the holidays"
+                     *     }
+                     */
                     "application/json": components["schemas"]["UpdateMandateRequest"];
                 };
             };
@@ -10256,6 +10515,15 @@ export interface paths {
                     };
                 };
                 401: components["responses"]["Unauthorized"];
+                /** @description Your plan doesn't allow it: agents, live trading, or runs this often */
+                402: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Agent not found */
                 404: {
                     headers: {
@@ -10280,6 +10548,261 @@ export interface paths {
         };
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get an agent's team
+         * @description The agents it works with: they see each other, write to each other, can wake each other, and trade together as you set it.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The team */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentTeamResponse"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        /**
+         * Change how a team trades
+         * @description For the whole team, on top of each agent's own mandate. An agent that may no longer open positions can still close the ones it holds.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateAgentTeamRequest"];
+                };
+            };
+            responses: {
+                /** @description The team */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentTeamResponse"];
+                    };
+                };
+                /** @description Invalid settings: no trader, no shared limit, or no currency */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description The agent isn't in a team */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/team/members/{agentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Add an agent to a team
+         * @description The first one makes the team, with one trader: this agent, or the one that holds positions already. Up to 5 agents; an agent is in one team at most.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description The agent to add */
+                    agentId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The team */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentTeamResponse"];
+                    };
+                };
+                /** @description An agent can't be its own teammate */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description It is in another team already, or the team is full */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        post?: never;
+        /**
+         * Take an agent out of a team
+         * @description agentId can be the agent itself. The team ends when one agent is left. When the trader leaves, nobody opens positions until you choose another. The agents it created go with it, as a team of their own; one that was created by another agent becomes yours, within its own mandate only.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description The agent to take out */
+                    agentId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The team */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentTeamResponse"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent not found, or not in this team */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description It created all the others in this team: take those out one by one, or delete them */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -10317,6 +10840,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentMandateVersion"][];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -10348,7 +10880,7 @@ export interface paths {
         };
         /**
          * Get the mandate changes an agent proposed
-         * @description Newest first, up to 50. A change that only makes the mandate stricter may apply on its own, as its autonomy allows; any other waits for you.
+         * @description Newest first, up to 50. A change that only gives it less freedom may apply on its own, as its autonomy allows; any other waits for you.
          */
         get: {
             parameters: {
@@ -10372,6 +10904,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentChange"][];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -10442,6 +10983,15 @@ export interface paths {
                     };
                 };
                 401: components["responses"]["Unauthorized"];
+                /** @description Your plan doesn't allow it: agents, live trading, or runs this often */
+                402: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Agent or change not found */
                 404: {
                     headers: {
@@ -10507,6 +11057,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentChangeRejected"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent or change not found */
                 404: {
@@ -10566,6 +11125,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentDataWebhook"][];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -10668,6 +11236,138 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/agents/{id}/bot-webhooks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the Bot Webhooks an agent sends its trades to
+         * @description All your Bot Webhooks; on marks the ones that get this agent's live trades as signals. The agent trades on its own connection either way.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Bot Webhooks */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentBotWebhook"][];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/bot-webhooks/{hookId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Attach a Bot Webhook to an agent, or remove it
+         * @description Every live trade of the agent is then sent there once it filled: BUY or SELL when it opens or adds to a position, and the opposite when the position is closed completely, by a stop-loss or take-profit too. Partial closes and paper trades aren't sent.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description Bot Webhook ID */
+                    hookId: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AgentBotWebhookRequest"];
+                };
+            };
+            responses: {
+                /** @description Your Bot Webhooks, as the GET */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentBotWebhook"][];
+                    };
+                };
+                /** @description on missing, or too many Bot Webhooks */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or Bot Webhook not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/agents/{id}/orders": {
         parameters: {
             query?: never;
@@ -10677,12 +11377,12 @@ export interface paths {
         };
         /**
          * Get an agent's orders
-         * @description Newest first. Orders waiting for you have the status pending_approval.
+         * @description Newest first, up to 100. pending_approval waits for you, resting is a limit order that waits for its price.
          */
         get: {
             parameters: {
                 query?: {
-                    /** @description Only these statuses, comma separated (e.g. pending_approval) */
+                    /** @description Only these statuses, comma separated (e.g. pending_approval,resting) */
                     status?: string;
                 };
                 header?: never;
@@ -10701,6 +11401,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentOrder"][];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -10736,7 +11445,7 @@ export interface paths {
         put?: never;
         /**
          * Approve an order
-         * @description The agent places it. Its mandate is checked again then, so an approval can't get past a halt or a limit reached meanwhile.
+         * @description The agent places it, or sets it when it is a limit order. Its mandate is checked again then, so an approval can't get past a halt or a limit reached meanwhile.
          */
         post: {
             parameters: {
@@ -10759,6 +11468,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentOrder"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -10827,6 +11545,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentOrder"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent or order not found */
                 404: {
@@ -10838,6 +11565,80 @@ export interface paths {
                     };
                 };
                 /** @description Already decided */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/orders/{orderId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel a limit order
+         * @description One that waits for its price (status resting). The agent is told not to set it again on its own.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description Order ID */
+                    orderId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Cancelled */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentOrder"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or order not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description It doesn't wait for its price: it was reached, lapsed or cancelled already */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -10888,6 +11689,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentPosition"][];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -10905,6 +11715,156 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/positions/{positionId}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Close an agent's position
+         * @description Closes the whole position at the market, whatever state the agent is in. Only what the agent holds is sold, never the rest of the account. Its stop orders and the limit orders on that market are cancelled, a code strategy that trades the market is stopped, and the agent is told not to open it again on its own. The order is placed in the background: closing is true until it filled.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description Position ID */
+                    positionId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description It is being closed */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentPosition"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or position not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description It is closed, or being closed, already */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/positions/{positionId}/stop-orders/{stopId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Cancel a stop order of an agent's position
+         * @description A stop-loss, take-profit or trailing stop the agent set. The agent is told not to set it again on its own. The stop-loss and take-profit in its mandate still count.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description Position ID */
+                    positionId: number;
+                    /** @description Stop order ID */
+                    stopId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The position with its other stop orders */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentPosition"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or position not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description It was reached or cancelled already, or the position is closed */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -10937,6 +11897,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentRisk"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -10993,6 +11962,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentResults"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -11047,6 +12025,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentPlaybook"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -11062,6 +12049,82 @@ export interface paths {
             };
         };
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/playbook/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Publish an agent's playbook
+         * @description Gives the playbook a public page on the website, or takes it back. The page always shows the playbook in use, so what the agent changes later is public too. Its parameters, mandate, trades and results stay private.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdatePublicRequest"];
+                };
+            };
+            responses: {
+                /** @description The agent */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Agent"];
+                    };
+                };
+                /** @description isPublic isn't true or false */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description It has no playbook yet */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
         post?: never;
         delete?: never;
         options?: never;
@@ -11100,6 +12163,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["Agent"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -11164,6 +12236,15 @@ export interface paths {
                         "application/json": components["schemas"]["Agent"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent or playbook version not found */
                 404: {
@@ -11225,6 +12306,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentStrategy"][];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -11278,6 +12368,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentStrategyDetail"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent or code strategy not found */
                 404: {
@@ -11319,6 +12418,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentIdResponse"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -11382,9 +12490,8 @@ export interface paths {
                         "application/json": components["schemas"]["AgentStrategyDetail"];
                     };
                 };
-                401: components["responses"]["Unauthorized"];
-                /** @description Your plan's code strategies are reached */
-                402: {
+                /** @description The agent's mandate can't be read any more: save it again */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -11392,6 +12499,7 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                401: components["responses"]["Unauthorized"];
                 /** @description Agent, code strategy or version not found */
                 404: {
                     headers: {
@@ -11459,6 +12567,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentStrategyDetail"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent, code strategy or version not found */
                 404: {
@@ -11521,9 +12638,8 @@ export interface paths {
                         "application/json": components["schemas"]["AgentStrategyDetail"];
                     };
                 };
-                401: components["responses"]["Unauthorized"];
-                /** @description Your plan's code strategies are reached */
-                402: {
+                /** @description The agent's mandate can't be read any more: save it again */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -11531,6 +12647,7 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                401: components["responses"]["Unauthorized"];
                 /** @description Agent or code strategy not found */
                 404: {
                     headers: {
@@ -11551,6 +12668,15 @@ export interface paths {
                 };
                 429: components["responses"]["RateLimited"];
                 500: components["responses"]["InternalError"];
+                /** @description It couldn't be started right now. Try again in a moment. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
             };
         };
         delete?: never;
@@ -11597,6 +12723,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentStrategyDetail"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -11663,6 +12798,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentWake"][];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -11716,6 +12860,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentWake"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -11780,6 +12933,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentWake"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent or wake-up not found */
                 404: {
@@ -11791,6 +12953,286 @@ export interface paths {
                     };
                 };
                 /** @description It is already done or cancelled */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get what an agent asked to do
+         * @description Edits, starts and stops of your LLM Sessions, Reactions and Code Strategies, data for your Data Webhooks, and teammates it creates, starts, stops or changes: what waits for you and what was done. Newest first, up to 50. Only with access.strategies, access.dataWebhooks or access.team in the mandate.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description true: only what waits for you */
+                    waiting?: boolean;
+                };
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Requests */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentRequest"][];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/requests/{requestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get one request with what it changes
+         * @description The prompt, code or playbook before and after, the data it sends, or the teammate it creates.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description Request ID */
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The request */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentRequestDetail"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or request not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/requests/{requestId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept a request
+         * @description It is done right away. The answer says how it went: status done, or failed with the reason in result. An edit fails when the text changed since it was asked, a new teammate when the agent's own mandate got narrower.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description Request ID */
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The request, done or failed */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentRequest"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or request not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Already decided or expired */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/requests/{requestId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a request */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description Request ID */
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["AgentReasonRequest"];
+                };
+            };
+            responses: {
+                /** @description The request */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentRequest"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or request not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Already decided or expired */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -11844,6 +13286,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["AgentEvent"][];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 401: components["responses"]["Unauthorized"];
@@ -11900,6 +13351,15 @@ export interface paths {
                         "application/json": components["schemas"]["AgentStorage"];
                     };
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -11936,6 +13396,15 @@ export interface paths {
                     };
                     content?: never;
                 };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 401: components["responses"]["Unauthorized"];
                 /** @description Agent not found */
                 404: {
@@ -11959,151 +13428,52 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /**
-         * @description An agent's mandate: your hard rules for it. The agent never enforces them itself: every order is checked against them, and a loss limit halts it. Every limit can be null (no limit), but maxAtRisk, maxDailyLoss and expiresAt have to be sent, even as null.
-         * @example {
-         *       "mode": "paper",
-         *       "currency": "EUR",
-         *       "timezone": "Europe/Berlin",
-         *       "venues": [
-         *         {
-         *           "apiKeyId": 12,
-         *           "exchange": "binance",
-         *           "service": "spot",
-         *           "instruments": {
-         *             "assets": [
-         *               "BTC",
-         *               "ETH"
-         *             ],
-         *             "symbols": [],
-         *             "slugs": [],
-         *             "anyMarket": false
-         *           },
-         *           "maxLeverage": null,
-         *           "prediction": null
-         *         }
-         *       ],
-         *       "autonomy": {
-         *         "preset": "balanced",
-         *         "open": {
-         *           "confirmAbove": 200
-         *         },
-         *         "increase": {
-         *           "confirmAbove": 200
-         *         },
-         *         "close": "auto",
-         *         "stops": "auto",
-         *         "playbookEdit": "auto",
-         *         "scheduleWake": "auto",
-         *         "mandateTighten": "auto",
-         *         "code": "off",
-         *         "approvalTtlMinutes": 15
-         *       },
-         *       "risk": {
-         *         "maxAtRisk": 500,
-         *         "maxDailyLoss": 100,
-         *         "maxWeeklyLoss": null,
-         *         "maxDrawdownFromPeak": null,
-         *         "maxPerTrade": 250,
-         *         "maxPerPosition": null,
-         *         "maxAddsPerPosition": null,
-         *         "maxOpenPositions": null,
-         *         "maxOrdersPerDay": null,
-         *         "cooldownSeconds": null,
-         *         "pauseAfterConsecutiveLosses": null,
-         *         "maxSlippagePct": null,
-         *         "stopLossPct": null,
-         *         "takeProfitPct": null,
-         *         "tradingWindow": null
-         *       },
-         *       "cadence": {
-         *         "heartbeatMinutes": 15,
-         *         "agentWakes": {
-         *           "enabled": true,
-         *           "minMinutes": 5,
-         *           "maxMinutes": 1440,
-         *           "maxPending": 5,
-         *           "priceTriggers": true,
-         *           "dataHookIds": []
-         *         }
-         *       },
-         *       "agentLimits": {
-         *         "maxRunsPerDay": null,
-         *         "maxRunsWithoutUser": null,
-         *         "turnTimeoutSeconds": 300
-         *       },
-         *       "code": {
-         *         "maxStrategies": 3,
-         *         "maxAmount": null,
-         *         "wakes": true,
-         *         "minWakeMinutes": 5
-         *       },
-         *       "expiresAt": "2026-12-25T23:59:00+01:00",
-         *       "onExpiry": "keep",
-         *       "onHalt": {
-         *         "closeAll": false
-         *       },
-         *       "notify": {
-         *         "trades": {
-         *           "push": false,
-         *           "telegram": false,
-         *           "email": false
-         *         },
-         *         "approvals": {
-         *           "push": true,
-         *           "telegram": true,
-         *           "email": false
-         *         },
-         *         "halts": {
-         *           "push": true,
-         *           "telegram": true,
-         *           "email": false
-         *         },
-         *         "changes": {
-         *           "push": false,
-         *           "telegram": false,
-         *           "email": false
-         *         },
-         *         "dailySummary": {
-         *           "push": false,
-         *           "telegram": false,
-         *           "email": false
-         *         },
-         *         "errors": {
-         *           "push": true,
-         *           "telegram": true,
-         *           "email": false
-         *         }
-         *       }
-         *     }
-         */
+        /** @description An agent's mandate: your hard rules for it. The agent never enforces them itself: every order is checked against them, and a loss limit halts it. Every limit can be null (no limit), but maxAtRisk, maxDailyLoss and expiresAt have to be sent, even as null. */
         Mandate: {
             /**
              * @description paper: fills are simulated at the market price and nothing reaches an exchange. live: real orders with real money.
+             * @example paper
              * @enum {string}
              */
             mode: "paper" | "live";
             /**
              * @description Every amount of the mandate is in this currency.
+             * @example EUR
              * @enum {string}
              */
             currency: "EUR" | "USD" | "USDT" | "USDC" | "GBP";
-            /** @description IANA timezone (Europe/Berlin). Defines "a day" for the daily limits. */
+            /**
+             * @description IANA timezone (Europe/Berlin). Defines "a day" for the daily limits.
+             * @example Europe/Berlin
+             */
             timezone: string;
             /** @description Where it may trade: one entry per exchange connection, each listed once. */
             venues: {
-                /** @description Your exchange or prediction market connection (/api/v2/api/exchange, /api/v2/api/prediction). */
+                /**
+                 * @description Your exchange connection (/api/v2/api/exchange).
+                 * @example 12
+                 */
                 apiKeyId: number;
-                /** @description The connection's exchange, e.g. binance. */
+                /**
+                 * @description The connection's exchange, e.g. binance.
+                 * @example binance
+                 */
                 exchange: string;
                 /**
-                 * @description What it trades there. prediction takes market slugs, the others assets or symbols.
+                 * @description What it trades there, taken from the connection. Agents can't place orders on prediction markets yet.
+                 * @example spot
                  * @enum {string}
                  */
                 service: "spot" | "futures" | "stock" | "prediction";
                 /** @description What it may trade there. Name assets, symbols or market slugs, or allow any market. */
                 instruments: {
-                    /** @description Base assets (BTC), any quote. Not on prediction venues. */
+                    /**
+                     * @description Base assets (BTC), any quote. Not on prediction venues.
+                     * @example [
+                     *       "BTC",
+                     *       "ETH"
+                     *     ]
+                     */
                     assets?: string[];
                     /** @description Exact symbols (BTCUSDT). Not on prediction venues. */
                     symbols?: string[];
@@ -12115,6 +13485,7 @@ export interface components {
                     /**
                      * @description Every market of the venue.
                      * @default false
+                     * @example false
                      */
                     anyMarket: boolean;
                 };
@@ -12149,113 +13520,169 @@ export interface components {
             autonomy: {
                 /**
                  * @description The preset it started from (autopilot, balanced, copilot, advisor), custom once an action differs. Informational: the actions below are what counts.
+                 * @example balanced
                  * @enum {string}
                  */
                 preset: "autopilot" | "balanced" | "copilot" | "advisor" | "custom";
                 /** @description A new position. auto: on its own, within the limits. confirm: every one waits for you. {confirmAbove}: on its own up to this amount, above it you confirm. off: it can only suggest it. */
                 open: "auto" | "confirm" | "off" | {
+                    /**
+                     * @description Orders up to this amount are placed on its own, above it you confirm. In the mandate's currency.
+                     * @example 200
+                     */
                     confirmAbove: number;
                 };
                 /** @description Adding to a position it holds. auto: on its own, within the limits. confirm: every one waits for you. {confirmAbove}: on its own up to this amount, above it you confirm. off: it can only suggest it. */
                 increase: "auto" | "confirm" | "off" | {
+                    /**
+                     * @description Orders up to this amount are placed on its own, above it you confirm. In the mandate's currency.
+                     * @example 200
+                     */
                     confirmAbove: number;
                 };
-                /** @description Closing or reducing a position. A halted or expired agent may still close, as this allows. auto: on its own, within the limits. confirm: every one waits for you. {confirmAbove}: on its own up to this amount, above it you confirm. off: it can only suggest it. */
+                /**
+                 * @description Closing or reducing a position. A halted or expired agent may still close, as this allows. auto: on its own, within the limits. confirm: every one waits for you. {confirmAbove}: on its own up to this amount, above it you confirm. off: it can only suggest it.
+                 * @example auto
+                 */
                 close: "auto" | "confirm" | "off" | {
+                    /** @description Orders up to this amount are placed on its own, above it you confirm. In the mandate's currency. */
                     confirmAbove: number;
                 };
-                /** @description Stop-loss, take-profit and trailing stops on its positions. auto: on its own, within the limits. confirm: every one waits for you. {confirmAbove}: on its own up to this amount, above it you confirm. off: it can only suggest it. */
+                /**
+                 * @description Stop-loss, take-profit and trailing stops on its positions. auto: on its own, within the limits. confirm: every one waits for you. {confirmAbove}: on its own up to this amount, above it you confirm. off: it can only suggest it.
+                 * @example auto
+                 */
                 stops: "auto" | "confirm" | "off" | {
+                    /** @description Orders up to this amount are placed on its own, above it you confirm. In the mandate's currency. */
                     confirmAbove: number;
                 };
                 /**
                  * @description Its own strategy (the playbook): auto, or confirm by you.
+                 * @example auto
                  * @enum {string}
                  */
                 playbookEdit: "auto" | "confirm";
                 /**
                  * @description The wake-ups it schedules for itself (time, price, Data Webhook): auto, or confirm by you.
+                 * @example auto
                  * @enum {string}
                  */
                 scheduleWake: "auto" | "confirm";
                 /**
-                 * @description A change to this mandate that only makes it stricter: auto, or confirm by you. Anything else it proposes always waits for you.
+                 * @description A change to this mandate that only gives it less freedom: auto, or confirm by you. Anything else it proposes always waits for you.
+                 * @example auto
                  * @enum {string}
                  */
                 mandateTighten: "auto" | "confirm";
                 /**
                  * @description Code strategies of its own. auto: it writes, edits and starts them. confirm: you accept the code first, and every later edit. off: none.
                  * @default off
+                 * @example off
                  * @enum {string}
                  */
                 code: "auto" | "confirm" | "off";
-                /** @description Minutes an approval waits for you before it expires. */
+                /**
+                 * @description Changing your other strategies and sending to your Data Webhooks, when access lets it: auto, or confirm by you. Left out: auto on the autopilot preset, confirm otherwise.
+                 * @default confirm
+                 * @example confirm
+                 * @enum {string}
+                 */
+                strategies: "auto" | "confirm";
+                /**
+                 * @description Creating teammates, and starting, stopping or changing the ones it created, when access lets it: auto, or confirm by you. Left out: auto on the autopilot preset, confirm otherwise.
+                 * @default confirm
+                 * @example confirm
+                 * @enum {string}
+                 */
+                team: "auto" | "confirm";
+                /**
+                 * @description Minutes an approval waits for you before it expires.
+                 * @example 15
+                 */
                 approvalTtlMinutes: number;
             };
             /** @description Limits, in the mandate's currency. null: no limit. */
             risk: {
-                /** @description The most it may lose if everything open and pending went to zero: cost of prediction shares, notional otherwise. */
+                /**
+                 * @description The most it may lose if everything open and pending went to zero: cost of prediction shares, notional otherwise.
+                 * @example 500
+                 */
                 maxAtRisk: number | null;
-                /** @description Loss since the start of the day (realized and unrealized), in the mandate's timezone. Reached: halted until the next day. */
+                /**
+                 * @description Loss since the start of the day (realized and unrealized), in the mandate's timezone. Reached: halted until the next day.
+                 * @example 100
+                 */
                 maxDailyLoss: number | null;
                 /**
                  * @description Loss over the last 7 days. Reached: halted until you start it again.
                  * @default null
+                 * @example 250
                  */
                 maxWeeklyLoss: number | null;
                 /**
                  * @description Fall from the best result since it was first started. Reached: halted until you start it again.
                  * @default null
+                 * @example 250
                  */
                 maxDrawdownFromPeak: number | null;
                 /**
                  * @description Largest single order.
                  * @default null
+                 * @example 250
                  */
                 maxPerTrade: number | null;
                 /**
                  * @description The most one position may cost, everything added to it included.
                  * @default null
+                 * @example 300
                  */
                 maxPerPosition: number | null;
                 /**
                  * @description How often it may add to a position it holds. 0: never.
                  * @default null
+                 * @example 2
                  */
                 maxAddsPerPosition: number | null;
                 /**
                  * @description Open positions at the same time.
                  * @default null
+                 * @example 5
                  */
                 maxOpenPositions: number | null;
                 /**
                  * @description Orders per day.
                  * @default null
+                 * @example 20
                  */
                 maxOrdersPerDay: number | null;
                 /**
                  * @description Seconds between two orders on the same market.
                  * @default null
+                 * @example 300
                  */
                 cooldownSeconds: number | null;
                 /**
                  * @description Losing trades in a row, then halted until you start it again.
                  * @default null
+                 * @example 5
                  */
                 pauseAfterConsecutiveLosses: number | null;
                 /**
                  * @description How far the price may move against an order between the decision and the exchange. Further: it isn't placed.
                  * @default null
+                 * @example 1
                  */
                 maxSlippagePct: number | null;
                 /**
                  * @description A position that loses this much (% of its average price) is closed by the platform, whatever the agent does.
                  * @default null
+                 * @example 10
                  */
                 stopLossPct: number | null;
                 /**
                  * @description A position that gains this much (% of its average price) is closed by the platform.
                  * @default null
+                 * @example 20
                  */
                 takeProfitPct: number | null;
                 /**
@@ -12263,11 +13690,26 @@ export interface components {
                  * @default null
                  */
                 tradingWindow: {
-                    /** @description 0 = Sunday ... 6 = Saturday. */
+                    /**
+                     * @description 0 = Sunday ... 6 = Saturday.
+                     * @example [
+                     *       1,
+                     *       2,
+                     *       3,
+                     *       4,
+                     *       5
+                     *     ]
+                     */
                     days: number[];
-                    /** @description HH:MM, in the mandate's timezone. */
+                    /**
+                     * @description HH:MM, in the mandate's timezone.
+                     * @example 09:00
+                     */
                     from: string;
-                    /** @description HH:MM, in the mandate's timezone. */
+                    /**
+                     * @description HH:MM, in the mandate's timezone.
+                     * @example 17:00
+                     */
                     to: string;
                 } | null;
             };
@@ -12276,19 +13718,35 @@ export interface components {
                 /**
                  * @description It runs at least this often, whatever it schedules. null: no fixed rhythm. The agent can't change it.
                  * @default null
+                 * @example 15
                  */
                 heartbeatMinutes: number | null;
                 /** @description Extra wake-ups the agent schedules for itself. */
                 agentWakes: {
-                    /** @description Whether it may schedule them. */
+                    /**
+                     * @description Whether it may schedule them.
+                     * @example true
+                     */
                     enabled: boolean;
-                    /** @description Soonest a wake-up may be, and the least time between two runs one Data Webhook starts. */
+                    /**
+                     * @description Soonest a wake-up may be, and the least time between two runs one Data Webhook starts.
+                     * @example 5
+                     */
                     minMinutes: number;
-                    /** @description Furthest ahead a wake-up may be. */
+                    /**
+                     * @description Furthest ahead a wake-up may be.
+                     * @example 1440
+                     */
                     maxMinutes: number;
-                    /** @description Wake-ups waiting at the same time. */
+                    /**
+                     * @description Wake-ups waiting at the same time.
+                     * @example 5
+                     */
                     maxPending: number;
-                    /** @description Wake-ups at a price level (on exchanges with live prices). */
+                    /**
+                     * @description Wake-ups at a price level (on exchanges with live prices).
+                     * @example true
+                     */
                     priceTriggers: boolean;
                     /**
                      * @description Data Webhooks whose data starts a run. Yours alone to choose, so they count also while enabled is off.
@@ -12302,14 +13760,19 @@ export interface components {
                 /**
                  * @description Runs per rolling 24 h, all triggers but your messages. Your plan caps it too.
                  * @default null
+                 * @example 96
                  */
                 maxRunsPerDay: number | null;
                 /**
                  * @description Runs in a row without a message from you, then it stops.
                  * @default null
+                 * @example 200
                  */
                 maxRunsWithoutUser: number | null;
-                /** @description The longest one run may take. */
+                /**
+                 * @description The longest one run may take.
+                 * @example 300
+                 */
                 turnTimeoutSeconds: number;
             };
             /**
@@ -12322,69 +13785,182 @@ export interface components {
              *     }
              */
             code: {
-                /** @description Running at the same time. null: only your plan's limit. */
+                /**
+                 * @description Running at the same time. null: only your plan's limit.
+                 * @example 3
+                 */
                 maxStrategies: number | null;
                 /**
                  * @description The most one of them may hold. null: only the mandate's other limits.
                  * @default null
+                 * @example 100
                  */
                 maxAmount: number | null;
-                /** @description Whether code may start a run of the agent. */
+                /**
+                 * @description Whether code may start a run of the agent.
+                 * @example true
+                 */
                 wakes: boolean;
-                /** @description Least time between two runs the same code starts. */
+                /**
+                 * @description Least time between two runs the same code starts.
+                 * @example 5
+                 */
                 minWakeMinutes: number;
+            };
+            /**
+             * @description What it may reach outside its own trading. Everything is off when left out.
+             * @default {
+             *       "strategies": false,
+             *       "dataWebhooks": false,
+             *       "team": false
+             *     }
+             */
+            access: {
+                /**
+                 * @description See, edit, start and stop your other strategies: LLM Sessions, LLM Reactions, Code Strategies and Code Reactions. They trade with their own settings: this mandate's limits don't count for them.
+                 * @example false
+                 */
+                strategies: boolean;
+                /**
+                 * @description Send data to your Data Webhooks, whose Reactions may trade. Never to one that starts an agent or a check-in.
+                 * @example false
+                 */
+                dataWebhooks: boolean;
+                /**
+                 * @description Create teammates of its own and control them. They get no more freedom than it has, count within its maxAtRisk and maxDailyLoss together with it, stop with it and are deleted with it. Never on for an agent that another one created.
+                 * @default false
+                 * @example false
+                 */
+                team: boolean;
             };
             /**
              * Format: date-time
              * @description ISO 8601 with an offset. After it the agent opens nothing and stops running. null: it runs until you stop it.
+             * @example 2030-12-31T23:59:00+01:00
              */
             expiresAt: string | null;
             /**
              * @description What happens to its open positions when it expires.
+             * @example keep
              * @enum {string}
              */
             onExpiry: "keep" | "close";
             /** @description What happens on a loss limit. */
             onHalt: {
-                /** @description Also close its positions; otherwise it only stops opening. */
+                /**
+                 * @description Also close its positions; otherwise it only stops opening.
+                 * @example false
+                 */
                 closeAll: boolean;
             };
             /** @description Where each kind of notification goes. */
             notify: {
                 /** @description An order was placed, filled or failed. */
                 trades: {
+                    /**
+                     * @description Send it as a push notification.
+                     * @example false
+                     */
                     push: boolean;
+                    /**
+                     * @description Send it to your Telegram.
+                     * @example false
+                     */
                     telegram: boolean;
+                    /**
+                     * @description Send it by email.
+                     * @example false
+                     */
                     email: boolean;
                 };
                 /** @description An order or a mandate change waits for you. */
                 approvals: {
+                    /**
+                     * @description Send it as a push notification.
+                     * @example true
+                     */
                     push: boolean;
+                    /**
+                     * @description Send it to your Telegram.
+                     * @example true
+                     */
                     telegram: boolean;
+                    /**
+                     * @description Send it by email.
+                     * @example false
+                     */
                     email: boolean;
                 };
                 /** @description Halted, stopped, expired. */
                 halts: {
+                    /**
+                     * @description Send it as a push notification.
+                     * @example true
+                     */
                     push: boolean;
+                    /**
+                     * @description Send it to your Telegram.
+                     * @example true
+                     */
                     telegram: boolean;
+                    /**
+                     * @description Send it by email.
+                     * @example false
+                     */
                     email: boolean;
                 };
-                /** @description It changed its playbook or tightened the mandate. */
+                /** @description It changed its playbook, or lowered its own limits. */
                 changes: {
+                    /**
+                     * @description Send it as a push notification.
+                     * @example false
+                     */
                     push: boolean;
+                    /**
+                     * @description Send it to your Telegram.
+                     * @example false
+                     */
                     telegram: boolean;
+                    /**
+                     * @description Send it by email.
+                     * @example false
+                     */
                     email: boolean;
                 };
                 /** @description A summary of its day. */
                 dailySummary: {
+                    /**
+                     * @description Send it as a push notification.
+                     * @example false
+                     */
                     push: boolean;
+                    /**
+                     * @description Send it to your Telegram.
+                     * @example false
+                     */
                     telegram: boolean;
+                    /**
+                     * @description Send it by email.
+                     * @example false
+                     */
                     email: boolean;
                 };
-                /** @description Something went wrong. */
+                /** @description Something went wrong: a position wasn't closed, or its price is missing. */
                 errors: {
+                    /**
+                     * @description Send it as a push notification.
+                     * @example true
+                     */
                     push: boolean;
+                    /**
+                     * @description Send it to your Telegram.
+                     * @example true
+                     */
                     telegram: boolean;
+                    /**
+                     * @description Send it by email.
+                     * @example false
+                     */
                     email: boolean;
                 };
             };
@@ -12394,7 +13970,9 @@ export interface components {
             apiKeyId?: number;
             /** @description Its name; null when it was deleted */
             name?: string | null;
+            /** @description The connection's exchange, e.g. binance */
             exchange?: string | null;
+            /** @description spot, futures or prediction */
             service?: string | null;
             /**
              * @description active, off (turned off: no live trading there) or deleted
@@ -12403,7 +13981,9 @@ export interface components {
             state?: "active" | "off" | "deleted";
         };
         Agent: {
+            /** @description Agent ID */
             id?: number;
+            /** @description Its name. null: it has none yet. */
             name?: string | null;
             /**
              * @description draft: being set up, never started. active: running. stopped: until you start it. halted_day: the daily loss limit is reached, until the next day. halted: a weekly, drawdown or losses-in-a-row limit is reached, until you start it. expired: past its mandate's end.
@@ -12416,24 +13996,54 @@ export interface components {
             llmApiKeyId?: number | null;
             /** @description Used when the first one fails */
             fallbackLlmApiKeyId?: number | null;
+            /** @description That connection's name */
             llmName?: string | null;
+            /** @description Its provider, e.g. anthropic */
             llmService?: string | null;
+            /** @description Its model */
             llmModel?: string | null;
+            /** @description The fallback connection's name */
             fallbackLlmName?: string | null;
+            /** @description Its provider */
             fallbackLlmService?: string | null;
+            /** @description Its model */
             fallbackLlmModel?: string | null;
             /** @description The folder it is in. null: none. */
             folderId?: number | null;
+            /** @description That folder's name */
             folderName?: string | null;
+            /** @description The team it is in (/team). null: it works on its own. */
+            teamId?: number | null;
+            /** @description A message from a teammate may start a run of it */
+            teamWakes?: boolean;
+            /** @description The agent that created it (access.team) and controls it. null: yours. */
+            createdBy?: {
+                /** @description Agent ID */
+                id?: number;
+                /** @description Its name */
+                name?: string | null;
+            } | null;
+            /** @description The agents it created itself: they stop with it and are deleted with it */
+            teammates?: {
+                /** @description How many it created */
+                created?: number;
+                /** @description Positions those hold now, paper ones included */
+                openPositions?: number;
+                /** @description The ones of them on an exchange */
+                livePositions?: number;
+            };
             /** @description The connections its mandate names, with what became of them */
             connections?: components["schemas"]["AgentConnection"][];
-            /** @description null until it has one */
-            mandate?: components["schemas"]["Mandate"];
+            /** @description Its mandate. null until it has one. */
+            mandate?: components["schemas"]["Mandate"] | null;
             /** @description false: stored by an older version of the rules, save it again before starting. null: no mandate. */
             mandateValid?: boolean | null;
             /** @description Goes up with every change of the mandate. Send it with start. */
             mandateVersion?: number;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When its mandate ends. null: when you stop it.
+             */
             expiresAt?: string | null;
             /** @description Its own strategy, in its words */
             playbook?: string | null;
@@ -12441,12 +14051,21 @@ export interface components {
             playbookParams?: {
                 [key: string]: unknown;
             } | null;
+            /** @description Goes up with every change of the playbook */
             playbookVersion?: number;
+            /** @description You published its playbook: anyone can read the one in use */
+            playbookPublic?: boolean;
             /** @description A run is in progress (or waits to be picked up) */
             isRunning?: boolean;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When the run in progress, or else the last one, began
+             */
             runStartedAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it last ran
+             */
             lastRunAt?: string | null;
             /**
              * Format: date-time
@@ -12463,7 +14082,7 @@ export interface components {
              * @description Its next wake-up
              */
             nextWakeAt?: string | null;
-            /** @description time, price or data */
+            /** @description time, price, data or agent (a teammate) */
             nextWakeKind?: string | null;
             /** @description Runs since your last message */
             runsWithoutUser?: number;
@@ -12471,6 +14090,7 @@ export interface components {
             pendingApprovals?: number;
             /** @description Mandate changes waiting for you */
             pendingChanges?: number;
+            /** @description Positions it holds now, paper ones included */
             openPositions?: number;
             /** @description It has positions or orders on their way: its currency can't change any more */
             hasTraded?: boolean;
@@ -12478,6 +14098,10 @@ export interface components {
             activeStrategies?: number;
             /** @description Code waiting for you */
             pendingStrategies?: number;
+            /** @description What it asked to do with your strategies, your Data Webhooks or its teammates, waiting for you */
+            pendingRequests?: number;
+            /** @description Bot Webhooks that get its live trades as signals */
+            botWebhooks?: number;
             /** @description Size of its memory */
             storageBytes?: number;
             /**
@@ -12485,9 +14109,15 @@ export interface components {
              * @description First started
              */
             activatedAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was created
+             */
             createdAt?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it last changed. null: never.
+             */
             updatedAt?: string | null;
         };
         CreateAgentRequest: {
@@ -12504,39 +14134,63 @@ export interface components {
         UpdateAgentRequest: {
             /** @description null clears it */
             name?: string | null;
+            /** @description The LLM connection it runs on (/api/v2/api/llm) */
             llmApiKeyId?: number | null;
             /** @description null removes it */
             fallbackLlmApiKeyId?: number | null;
             /** @description Moves it to this folder. null takes it out of its folder. */
             folderId?: number | null;
+            /** @description Whether a message from a teammate may start a run of it. false: it reads the message on its next run. */
+            teamWakes?: boolean;
         };
         AgentFolder: {
+            /** @description Folder ID */
             id?: number;
+            /** @description Its name */
             name?: string;
             /** @description Agents in it */
             itemCount?: number;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was created
+             */
             createdAt?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it last changed. null: never.
+             */
             updatedAt?: string | null;
         };
         AgentFolderWithItems: {
+            /** @description Folder ID */
             id?: number;
+            /** @description Its name */
             name?: string;
             /** @description Agents in it */
             itemCount?: number;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was created
+             */
             createdAt?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it last changed. null: never.
+             */
             updatedAt?: string | null;
+            /** @description The agents in it */
             items?: components["schemas"]["Agent"][];
         };
         AgentDeleted: {
+            /** @description The deleted agent */
             id?: number;
-            /** @description Positions it left open at the exchange: stop it with closeAll first to close them */
+            /** @description Every agent deleted: this one, and the ones it created */
+            deleted?: number[];
+            /** @description Positions they left open at the exchange: stop it with closeAll first to close them */
             openPositions?: number;
         };
         AgentUsage: {
+            /** @description Code strategies that count against your plan */
             codeStrategies?: {
                 /** @description Code strategies in your plan, yours and your agents' together. null: no limit. */
                 plan?: number | null;
@@ -12549,17 +14203,30 @@ export interface components {
                 /** @description What your agents may still add. null: no limit. */
                 left?: number | null;
             };
+            /** @description Price alerts that count against your plan */
             priceAlerts?: {
                 /** @description Price alerts in your plan, shared with your agents' price wake-ups. null: no limit. */
                 plan?: number | null;
+                /** @description In use now */
+                used?: number;
+            };
+            /** @description Your agents' limit orders. Their stop-losses, take-profits and trailing stops don't count. */
+            conditionalOrders?: {
+                /** @description Limit orders of your agents that may wait at a time, all agents together. null: no limit. 0: none. */
+                plan?: number | null;
+                /** @description Waiting now */
                 used?: number;
             };
         };
         AgentMessage: {
+            /** @description Message ID. Send it as before to page back. */
             id?: number;
             /** @description The run it belongs to */
             turnId?: string;
-            /** @enum {string} */
+            /**
+             * @description user: you, or what started the run. assistant: the agent.
+             * @enum {string}
+             */
             role?: "user" | "assistant";
             /**
              * @description ok, error or cancelled
@@ -12571,16 +14238,22 @@ export interface components {
              * @enum {string}
              */
             trigger?: "user" | "heartbeat" | "wake" | "event";
+            /** @description Its text */
             message?: string;
             /** @description The tools the reply used, in order */
             toolUsed?: string[] | null;
             /** @description Its run's steps can be read (/messages/{messageId}/steps) */
             hasSteps?: boolean;
+            /** @description The LLM provider that answered */
             serviceId?: number | null;
+            /** @description The model that answered */
             modelId?: number | null;
             /** @description The wake-up that started it */
             wakeId?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was written
+             */
             createdAt?: string;
         };
         AgentRunStep: {
@@ -12613,8 +14286,9 @@ export interface components {
             online?: boolean | null;
             /** @description The agent service works on the run; until then it waits in the queue */
             pickedUp?: boolean;
+            /** @description The run in progress. null: none. */
             turnId?: string | null;
-            /** @description In ms since 1970 */
+            /** @description When it began, in ms since 1970 */
             startedAt?: number | null;
             /** @description What it did so far */
             steps?: components["schemas"]["AgentRunStep"][];
@@ -12628,6 +14302,7 @@ export interface components {
         AgentMessageAccepted: {
             /** @description The run that answers it. Its reply arrives in /messages. */
             turnId?: string;
+            /** @description Your message's ID */
             messageId?: number;
         };
         AgentRunStopped: {
@@ -12644,19 +14319,28 @@ export interface components {
             reason?: string | null;
         };
         AgentMandateVersion: {
+            /** @description The version's number */
             version?: number;
+            /** @description The mandate as it was in this version */
             mandate?: components["schemas"]["Mandate"];
-            /** @description user or agent (a stricter change it applied, as its mandate allowed) */
+            /** @description user, or agent (a change to less freedom that its mandate let it make) */
             author?: string;
+            /** @description Why it was changed */
             reason?: string | null;
             /** @description The change it came from */
             changeId?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was saved
+             */
             createdAt?: string;
         };
         AgentDataWebhook: {
+            /** @description Webhook ID */
             id?: number;
+            /** @description Its name */
             name?: string;
+            /** @description What you wrote about it */
             description?: string | null;
             /** @description The webhook is on. Turned off, it receives nothing. */
             active?: boolean;
@@ -12672,12 +14356,136 @@ export interface components {
             /** @description true: its data starts a run of this agent. false: it doesn't. */
             on: boolean;
         };
+        AgentBotWebhook: {
+            /** @description Webhook ID */
+            id?: number;
+            /** @description Its name */
+            name?: string;
+            /** @description What you wrote about it */
+            description?: string | null;
+            /** @description The webhook is on. Turned off, its bots get nothing. */
+            active?: boolean;
+            /** @description It gets this agent's live trades as signals */
+            on?: boolean;
+            /** @description Active signal bots connected to it, those of people it is shared with included */
+            bots?: number;
+            /** @description One of your signal bots there trades on a connection this agent trades on too: they would trade on top of each other */
+            sameConnection?: boolean;
+            /**
+             * Format: date-time
+             * @description The last trade of this agent it got
+             */
+            lastSentAt?: string | null;
+        };
+        AgentBotWebhookRequest: {
+            /** @description true: it gets the agent's live trades. false: no new trades, only the close of a position it got the opening of, so its bots don't keep it. */
+            on: boolean;
+        };
+        AgentTeamMember: {
+            /** @description Agent ID */
+            id?: number;
+            /** @description Its name */
+            name?: string | null;
+            /**
+             * @description As on the agent itself
+             * @enum {string}
+             */
+            status?: "draft" | "active" | "stopped" | "halted_day" | "halted" | "expired";
+            /** @description A run is in progress */
+            isRunning?: boolean;
+            /**
+             * @description paper or live. null: no mandate yet.
+             * @enum {string|null}
+             */
+            mode?: "paper" | "live" | null;
+            /** @description The currency of its mandate, and of the amounts below */
+            currency?: string | null;
+            /** @description It may open positions, by the team's trading setting and its own mandate */
+            canOpen?: boolean;
+            /** @description The teammate that created it. null: yours. */
+            createdByAgentId?: number | null;
+            /** @description What it has at risk now */
+            atRisk?: number;
+            /** @description The most its own mandate allows. null: no limit. */
+            maxAtRisk?: number | null;
+            /** @description Its result today */
+            today?: number;
+            /** @description Its own daily loss limit. null: no limit. */
+            maxDailyLoss?: number | null;
+            /** @description Positions it holds now */
+            openPositions?: number;
+            /** @description Teammates may wake it */
+            teamWakes?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last ran
+             */
+            lastRunAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When it last started a run of the agent you asked about
+             */
+            lastWokeAt?: string | null;
+        };
+        AgentTeam: {
+            /** @description Team ID */
+            id?: number;
+            /**
+             * @description one: only the trader opens positions. each: every agent, within its own mandate. shared: also within the limits below, all together. An agent never opens on a market where a teammate has a position or an order.
+             * @enum {string}
+             */
+            trading?: "one" | "each" | "shared";
+            /** @description Who opens positions while trading is one. null: nobody, until you choose. */
+            traderAgentId?: number | null;
+            /** @description Shared limit: the most they may have at risk together. null: no limit. */
+            maxAtRisk?: number | null;
+            /** @description Shared limit: the most they may lose in a day together, then all of them halt until the next day. null: no limit. */
+            maxDailyLoss?: number | null;
+            /** @description The currency of the team's amounts */
+            currency?: string;
+            /**
+             * @description The totals below count this mode, the one of the agent you asked about
+             * @enum {string}
+             */
+            mode?: "paper" | "live";
+            /** @description What they have at risk together. null: a currency has no live price right now. */
+            atRisk?: number | null;
+            /** @description Their result today together. null: a currency has no live price right now. */
+            today?: number | null;
+            /** @description What the ones that open positions may risk together by their own mandates. An agent and the ones it created count for at most its own limit. null: one of them has no limit. */
+            mayRisk?: number | null;
+            /** @description The agents in it, this one included */
+            members?: components["schemas"]["AgentTeamMember"][];
+        };
+        AgentTeamResponse: {
+            /** @description null: the agent works on its own */
+            team?: components["schemas"]["AgentTeam"] | null;
+        };
+        /** @description Only what is sent changes. trading shared needs a currency and at least one of the two limits. */
+        UpdateAgentTeamRequest: {
+            /**
+             * @description one: only the trader opens positions. each: every agent, within its own mandate. shared: also within shared limits.
+             * @enum {string}
+             */
+            trading?: "one" | "each" | "shared";
+            /** @description Needed when trading is one: an agent of the team */
+            traderAgentId?: number | null;
+            /** @description Shared limit, for trading shared. null: no limit. */
+            maxAtRisk?: number | null;
+            /** @description Shared limit, for trading shared. null: no limit. */
+            maxDailyLoss?: number | null;
+            /**
+             * @description Of the shared limits
+             * @enum {string}
+             */
+            currency?: "EUR" | "USD" | "USDT" | "USDC" | "GBP";
+        };
         StartAgentRequest: {
             /** @description The version you looked at. If the mandate changed since (the agent may draft another one), nothing starts. */
             mandateVersion?: number;
         };
         StopAgentRequest: {
-            /** @description Also close every position it holds. Works on a stopped agent too. */
+            /** @description Also close every position it and the agents it created hold. Works on a stopped agent too. */
             closeAll?: boolean;
             /** @description Why, in a few words. Kept in the agent's activity. */
             reason?: string | null;
@@ -12687,147 +14495,342 @@ export interface components {
             reason?: string | null;
         };
         AgentChange: {
+            /** @description Change ID */
             id?: string;
+            /** @description The run it came from. null: none. */
             turnId?: string | null;
             /** @description The mandate version it was proposed against */
             baseVersion?: number;
+            /** @description The whole mandate as it would be after it */
             mandate?: components["schemas"]["Mandate"];
             /** @description What it changes, field by field */
             diff?: {
-                [key: string]: unknown;
+                /** @description The mandate's field, e.g. risk.maxAtRisk */
+                path?: string;
+                /** @description Its value now */
+                before?: unknown;
+                /** @description Its value after the change */
+                after?: unknown;
+                /**
+                 * @description looser gives the agent more freedom, tighter less
+                 * @enum {string}
+                 */
+                direction?: "tighter" | "looser" | "neutral";
             }[];
             /** @description The agent's reason */
             reason?: string | null;
-            /** @enum {string} */
+            /**
+             * @description pending waits for you. superseded: the mandate changed meanwhile.
+             * @enum {string}
+             */
             status?: "pending" | "accepted" | "applied" | "rejected" | "expired" | "superseded";
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Until when you can answer
+             */
             expiresAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was decided
+             */
             decidedAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was proposed
+             */
             createdAt?: string;
         };
         AgentChangeRejected: {
+            /** @description Change ID */
             id?: string;
-            /** @enum {string} */
+            /**
+             * @description Always rejected
+             * @enum {string}
+             */
             status?: "rejected";
         };
+        AgentRequest: {
+            /** @description Request ID */
+            id?: string;
+            /** @description The run it came from. null: none. */
+            turnId?: string | null;
+            /**
+             * @description edit: a new prompt, code or playbook. send: data to a Data Webhook. create: a teammate.
+             * @enum {string}
+             */
+            action?: "edit" | "start" | "stop" | "send" | "create";
+            /**
+             * @description What it is about. agent: a teammate it created, or wants to create.
+             * @enum {string}
+             */
+            targetKind?: "llm_session" | "llm_reaction" | "code_strategy" | "code_reaction" | "data_hook" | "agent";
+            /** @description Its ID. 0: a teammate that doesn't exist yet. */
+            targetId?: number;
+            /** @description Its name when this was asked */
+            targetName?: string | null;
+            /** @description The agent's reason */
+            reason?: string | null;
+            /**
+             * @description proposed waits for you. failed: result says why.
+             * @enum {string}
+             */
+            status?: "proposed" | "running" | "done" | "failed" | "dismissed" | "superseded" | "expired";
+            /** @description Done without asking, as the mandate's autonomy.strategies or autonomy.team allows */
+            autoExecuted?: boolean;
+            /** @description What came of it */
+            result?: string | null;
+            /**
+             * Format: date-time
+             * @description Until when you can answer
+             */
+            expiresAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When it was decided
+             */
+            decidedAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When it was asked
+             */
+            createdAt?: string;
+        };
+        AgentRequestDetail: components["schemas"]["AgentRequest"] & {
+            /** @description edit: the prompt, code or playbook it replaces */
+            before?: string | null;
+            /** @description edit: the new one */
+            after?: string | null;
+            /** @description send: the data */
+            data?: unknown;
+            /** @description create: the teammate */
+            teammate?: {
+                /** @description Its name */
+                name?: string;
+                /** @description Its strategy, in words */
+                playbook?: string;
+                /** @description Its mandate. Checked again when you accept: with more freedom than its creator's, nothing is created. */
+                mandate?: components["schemas"]["Mandate"];
+            } | null;
+        };
         AgentOrder: {
+            /** @description Order ID */
             id?: string;
             /** @description The code strategy it came from. null: the agent itself. */
             strategyId?: number | null;
+            /** @description The run it came from. null: none. */
             turnId?: string | null;
+            /** @description The reply it belongs to */
             messageId?: number | null;
+            /** @description The exchange connection (its ID) */
             apiKeyId?: number;
+            /** @description The connection's exchange, e.g. binance */
             exchange?: string;
+            /** @description spot, futures or prediction */
             service?: string;
+            /** @description The market, e.g. BTCUSDT. null on a prediction market. */
             symbol?: string | null;
+            /** @description The asset it trades, e.g. BTC */
             pairBase?: string | null;
+            /** @description What it is priced in, e.g. USDT */
             pairQuote?: string | null;
-            /** @description Prediction market */
+            /** @description The prediction market. null on others. */
             slug?: string | null;
-            /** @description Prediction market outcome */
+            /** @description The outcome it trades on a prediction market, e.g. Yes */
             outcome?: string | null;
-            /** @enum {string} */
+            /**
+             * @description increase adds to a position, reduce closes part of it, stop sets its stop orders
+             * @enum {string}
+             */
             kind?: "open" | "increase" | "close" | "reduce" | "stop";
             /** @description long or short */
             side?: string;
-            /** @description In the market's quote */
+            /** @description Its size, in the market's quote currency */
             amount?: number;
-            /** @description In the mandate's currency */
+            /** @description Its size, in the mandate's currency */
             amountCcy?: number;
             /** @description What it adds to the amount at risk, in the mandate's currency */
             riskCcy?: number;
+            /** @description Futures only */
             leverage?: number | null;
+            /** @description A limit order's price. null: a market order. */
+            limitPrice?: number | null;
+            /** @description A limit order that fills only when a candle of this length closes past its price, e.g. 1h */
+            onCandleClose?: string | null;
+            /** @description Set on the position once the order fills. On a stop: its level. */
+            stopLoss?: number | null;
+            /** @description Set on the position once the order fills. On a stop: its level. */
+            takeProfit?: number | null;
+            /** @description A trailing stop's distance, set on the position once the order fills. On a stop: its distance. */
+            trailingPercent?: number | null;
             /** @description The agent's reason */
             reason?: string | null;
             /** @description What the mandate check decided: allow, approval (waits for you) or refuse */
             decision?: string;
             /** @description Why it was refused */
             refusal?: string | null;
-            /** @enum {string} */
-            status?: "pending_approval" | "approved" | "queued" | "filled" | "no_action" | "failed" | "refused" | "rejected" | "expired" | "cancelled";
-            /** @description Simulated */
+            /**
+             * @description Where it is now. pending_approval waits for you; resting: a limit order that waits for its price; refused: the mandate didn't allow it.
+             * @enum {string}
+             */
+            status?: "pending_approval" | "approved" | "resting" | "queued" | "filled" | "no_action" | "failed" | "refused" | "rejected" | "expired" | "cancelled";
+            /** @description true: simulated, nothing reached an exchange. false: real money. */
             paper?: boolean;
             /** @description The exchange's order id */
             orderId?: string | null;
+            /** @description Average price it filled at */
             fillPrice?: number | null;
+            /** @description Quantity that filled */
             fillQty?: number | null;
+            /** @description The exchange's fee */
             fee?: number | null;
+            /** @description What the fee was paid in */
             feeAsset?: string | null;
+            /** @description What came of it, in words */
             result?: string | null;
+            /** @description Why it failed */
             error?: string | null;
             /**
              * Format: date-time
-             * @description When an approval expires
+             * @description Until when it waits for you, or a limit order for its price. null: it doesn't wait.
              */
             expiresAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When you approved or rejected it
+             */
             decidedAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When the agent asked for it
+             */
             createdAt?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it last changed. null: never.
+             */
             updatedAt?: string | null;
         };
         AgentPosition: {
+            /** @description Position ID */
             id?: number;
             /** @description The code strategy that holds it. null: the agent. */
             strategyId?: number | null;
+            /** @description The exchange connection (its ID) */
             apiKeyId?: number;
+            /** @description The connection's exchange, e.g. binance */
             exchange?: string;
+            /** @description spot, futures or prediction */
             service?: string;
+            /** @description The market as the agent's books name it: its symbol, or slug and outcome */
             instrument?: string;
+            /** @description The market, e.g. BTCUSDT. null on a prediction market. */
             symbol?: string | null;
+            /** @description The prediction market. null on others. */
             slug?: string | null;
+            /** @description The outcome it trades on a prediction market, e.g. Yes */
             outcome?: string | null;
             /** @description long or short */
             side?: string;
+            /** @description How much it holds, in the asset or in shares */
             qty?: number;
+            /** @description Average price it was opened at */
             avgPrice?: number;
-            /** @description In the mandate's currency */
+            /** @description What it cost, in the mandate's currency */
             cost?: number;
             /** @description Realized result, in the mandate's currency */
             realized?: number;
+            /** @description Fees paid so far, in the mandate's currency */
             fees?: number;
-            /** @enum {string} */
+            /**
+             * @description Whether it is still held
+             * @enum {string}
+             */
             status?: "open" | "closed";
             /** @description What differs from the exchange, when something does */
             drift?: string | null;
-            /** Format: date-time */
+            /** @description true: simulated, nothing is on an exchange. false: real money. */
+            paper?: boolean;
+            /**
+             * Format: date-time
+             * @description When it was opened
+             */
             openedAt?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was closed. null: still open.
+             */
             closedAt?: string | null;
+            /** @description What it trades at now. null: no live price, or it is closed. */
+            price?: number | null;
+            /** @description Its result if it closed now, in the mandate's currency */
+            unrealized?: number | null;
+            /** @description A close is on its way to the exchange */
+            closing?: boolean;
+            /** @description What closes it by itself. When one is reached, the others are cancelled. */
+            stopOrders?: components["schemas"]["AgentStopOrder"][];
+        };
+        AgentStopOrder: {
+            /** @description Stop order ID */
+            id?: string;
+            /**
+             * @description What it is for
+             * @enum {string}
+             */
+            kind?: "stop_loss" | "take_profit" | "trailing_stop";
+            /** @description The price it waits for. null: a trailing stop. */
+            level?: number | null;
+            /** @description A trailing stop's distance from the best price since */
+            trailingPercent?: number | null;
+            /**
+             * Format: date-time
+             * @description When it was created
+             */
+            createdAt?: string;
         };
         /** @description Where it stands against its limits, in its mandate's mode (paper or live) */
         AgentRisk: {
+            /** @description Of every amount here. null: no mandate yet. */
             currency?: string | null;
             /** @description Open cost plus pending risk */
             atRisk?: number;
+            /** @description Cost of its open positions */
             openCost?: number;
+            /** @description What orders on their way, or waiting for you or for their price, would add */
             pendingRisk?: number;
+            /** @description The mandate's limit. null: no limit. */
             maxAtRisk?: number | null;
+            /** @description Its day so far. null: nothing yet. */
             today?: {
-                /** @description YYYY-MM-DD */
+                /** @description YYYY-MM-DD, in the mandate's timezone */
                 day?: string;
+                /** @description Result today, open positions included */
                 pnl?: number;
+                /** @description Of it, from what was closed */
                 realized?: number;
+                /** @description Orders filled today */
                 orders?: number;
+                /** @description It reached the daily loss limit */
                 halted?: boolean;
             } | null;
+            /** @description The mandate's limit. null: no limit. */
             maxDailyLoss?: number | null;
             /** @description Result of the last 7 days */
             week?: number;
+            /** @description The mandate's limit. null: no limit. */
             maxWeeklyLoss?: number | null;
+            /** @description Result since it was first started */
             totalPnl?: number;
             /** @description Best result since it was first started */
             peakPnl?: number;
+            /** @description How far it may fall from its best result. null: no limit. */
             maxDrawdownFromPeak?: number | null;
         };
         AgentResults: {
             /** @description Oldest first. Today's keeps moving: /risk has it live. */
             days?: {
-                /** @description YYYY-MM-DD */
+                /** @description YYYY-MM-DD, in the mandate's timezone */
                 day?: string;
+                /** @description Result of that day, in the mandate's currency */
                 pnl?: number;
             }[];
             /** @description Closed positions that made money */
@@ -12836,130 +14839,205 @@ export interface components {
             lost?: number;
         };
         AgentPlaybookVersion: {
+            /** @description Version ID: accept or reject it by this */
             id?: number;
+            /** @description Its number */
             version?: number;
+            /** @description The playbook in this version */
             text?: string;
+            /** @description Its parameters */
             params?: {
                 [key: string]: unknown;
             } | null;
             /** @description agent or user */
             author?: string;
+            /** @description Why it was changed */
             reason?: string | null;
+            /** @description The run it came from. null: none. */
             turnId?: string | null;
             /**
              * @description applied, proposed (waits for you) or rejected
              * @enum {string}
              */
             status?: "applied" | "proposed" | "rejected";
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was written
+             */
             createdAt?: string;
         };
         AgentPlaybook: {
             /** @description The playbook in use */
             text?: string | null;
+            /** @description Its parameters */
             params?: {
                 [key: string]: unknown;
             } | null;
+            /** @description The version in use */
             version?: number;
             /** @description Newest first */
             versions?: components["schemas"]["AgentPlaybookVersion"][];
         };
         AgentStrategy: {
+            /** @description Code strategy ID */
             id?: number;
+            /** @description Its name */
             name?: string;
+            /** @description What it does, in the agent's words */
             description?: string | null;
             /** @description Your code strategy it was copied from */
             copiedFromId?: number | null;
+            /** @description The exchange connection (its ID) */
             apiKeyId?: number;
+            /** @description The connection's exchange, e.g. binance */
             exchange?: string;
+            /** @description spot or futures */
             service?: string;
+            /** @description The market it trades, e.g. BTCUSDT */
             symbol?: string;
+            /** @description Size of one order, in the mandate's currency */
             orderAmount?: number;
+            /** @description The most it may hold, in the mandate's currency */
             maxAmount?: number;
             /** @description How often its code runs */
             intervalSeconds?: number;
+            /** @description The version that runs. 0: none was accepted yet. */
             codeVersion?: number;
             /** @description proposed (waits for you), active, stopped or suspended */
             status?: string;
+            /** @description Why it is in this status */
             statusReason?: string | null;
-            /** @description user, agent or system */
+            /** @description Who stopped it: user, agent or system */
             stoppedBy?: string | null;
+            /** @description What its code last asked for: LONG, SHORT or EXIT */
             lastAction?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it asked
+             */
             lastActionAt?: string | null;
+            /** @description What came of it */
             lastActionResult?: string | null;
+            /** @description The last error of its code */
             lastError?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When that happened
+             */
             lastErrorAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When its code last ran
+             */
             lastRunAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was last started
+             */
             startedAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was created
+             */
             createdAt?: string;
+            /** @description Its realized result, in the mandate's currency */
             realized?: number;
+            /** @description Positions it closed */
             closedTrades?: number;
+            /** @description Positions it holds now */
             openPositions?: number;
             /** @description The version waiting for you */
             proposedVersionId?: number | null;
         };
         AgentStrategyVersion: {
+            /** @description Version ID: accept or reject it by this */
             id?: number;
+            /** @description Its number */
             version?: number;
+            /** @description Its code (JavaScript) */
             code?: string;
+            /** @description Size of one order, in the mandate's currency */
             orderAmount?: number;
+            /** @description The most it may hold, in the mandate's currency */
             maxAmount?: number;
+            /** @description How often its code runs */
             intervalSeconds?: number;
             /** @description agent or user */
             author?: string;
+            /** @description Why it was written or changed */
             reason?: string | null;
             /** @description applied, proposed (waits for you) or rejected */
             status?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When you accepted or rejected it
+             */
             decidedAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was written
+             */
             createdAt?: string;
         };
         AgentStrategyDetail: components["schemas"]["AgentStrategy"] & {
             /** @description The code that runs */
             code?: string | null;
+            /** @description Newest first */
             versions?: components["schemas"]["AgentStrategyVersion"][];
         };
         AgentWake: {
+            /** @description Wake-up ID */
             id?: string;
+            /** @description The run it came from. null: none. */
             turnId?: string | null;
             /**
-             * @description time, price or data (a Data Webhook)
+             * @description time, price, data (a Data Webhook) or agent (a message from a teammate)
              * @enum {string}
              */
-            kind?: "time" | "price" | "data";
+            kind?: "time" | "price" | "data" | "agent";
             /** @description What it wants to look at then */
             note?: string;
             /**
              * Format: date-time
-             * @description When (time), or the latest it waits (price, data)
+             * @description When (time, agent), or the latest it waits (price, data)
              */
             runAt?: string;
+            /** @description The Data Webhook it waits for (data) */
             dataHookId?: number | null;
+            /** @description The teammate that woke it (agent) */
+            fromAgentId?: number | null;
             /** @description proposed (waits for you), pending, waiting, firing, done, cancelled, expired or failed */
             status?: string;
+            /** @description Why it failed */
             error?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was set
+             */
             createdAt?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it last changed. null: never.
+             */
             updatedAt?: string | null;
         };
         AgentEvent: {
+            /** @description Event ID. Send it as before to page back. */
             id?: number;
             /** @description What happened: started, stopped, order, approval, halt, mandate, playbook, wake, code_strategy... */
             type?: string;
+            /** @description What happened, in a sentence */
             summary?: string;
             /** @description Details, by type */
             data?: {
                 [key: string]: unknown;
             } | null;
+            /** @description The run it came from. null: none. */
             turnId?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it happened
+             */
             createdAt?: string;
         };
         AgentStorage: {
@@ -12969,19 +15047,27 @@ export interface components {
             } | null;
         };
         AgentIdResponse: {
+            /** @description The ID of what was deleted */
             id?: number;
         };
         AgentErrorResponse: {
+            /** @description What went wrong */
             error?: string;
             /** @description What is wrong with a mandate, when that is the error */
             issues?: string[];
         };
         SuccessResponse: {
-            /** @example Success */
+            /**
+             * @description What was done
+             * @example Success
+             */
             message?: string;
         };
         ErrorResponse: {
-            /** @example Error */
+            /**
+             * @description What went wrong
+             * @example Error
+             */
             error?: string;
         };
         UpdateStatusRequest: {
@@ -12993,11 +15079,17 @@ export interface components {
             status: "ACTIVE" | "INACTIVE";
         };
         CreateFolderRequest: {
-            /** @example My Folder */
+            /**
+             * @description The folder's name. Without one it gets a random name.
+             * @example My Folder
+             */
             name?: string;
         };
         UpdateFolderRequest: {
-            /** @example My Folder */
+            /**
+             * @description The folder's name. Without one it gets a random name.
+             * @example My Folder
+             */
             name?: string;
         };
         CreateExchangeApiKeyRequest: {
