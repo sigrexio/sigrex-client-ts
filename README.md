@@ -163,10 +163,18 @@ Exposes AI agents that trade on their own within a **mandate**: what they may tr
   - `client.agents.updateMandate(id, { mandate, mandateVersion, reason })`, `client.agents.listMandateVersions(id)`
   - `client.agents.listChanges(id, { status })`, `client.agents.acceptChange(id, changeId)`, `client.agents.rejectChange(id, changeId, { reason })`
   - `client.agents.listDataWebhooks(id)`, `client.agents.updateDataWebhook(id, hookId, { on })`
+  - `client.agents.listBotWebhooks(id)`, `client.agents.updateBotWebhook(id, hookId, { on })` (Its live trades go out as signals there)
+- **Team**:
+  - `client.agents.getTeam(id)`, `client.agents.updateTeam(id, { trading, traderAgentId, maxAtRisk, maxDailyLoss, currency })`
+  - `client.agents.addTeammate(id, agentId)`, `client.agents.removeTeammate(id, agentId)` (Up to 5 agents; an agent is in one team at most)
+- **Requests** (Changes to your own strategies and data for your Data Webhooks, when you let it ask first):
+  - `client.agents.listRequests(id)`, `client.agents.getRequest(id, requestId)` (With the old and new prompt or code, or the data)
+  - `client.agents.acceptRequest(id, requestId)`, `client.agents.rejectRequest(id, requestId, { reason })`
 - **Orders & Positions**:
-  - `client.agents.listOrders(id, { status })`, `client.agents.approveOrder(id, orderId)`, `client.agents.rejectOrder(id, orderId, { reason })`
+  - `client.agents.listOrders(id, { status })`, `client.agents.approveOrder(id, orderId)`, `client.agents.rejectOrder(id, orderId, { reason })`, `client.agents.cancelLimitOrder(id, orderId)` (one that waits for its price: status `resting`)
   - `client.agents.listPositions(id, { status })`, `client.agents.getRisk(id)`, `client.agents.getResults(id)`
-- **Playbook**: `client.agents.getPlaybook(id)`, `client.agents.acceptPlaybook(id, versionId)`, `client.agents.rejectPlaybook(id, versionId)`
+  - `client.agents.closePosition(id, positionId)` (At the market, in every status; the agent won't open it again on its own), `client.agents.cancelStopOrder(id, positionId, stopId)`
+- **Playbook**: `client.agents.getPlaybook(id)`, `client.agents.publishPlaybook(id, {isPublic: true})`, `client.agents.acceptPlaybook(id, versionId)`, `client.agents.rejectPlaybook(id, versionId)`
 - **Code Strategies**:
   - `client.agents.listStrategies(id)`, `client.agents.getStrategy(id, strategyId)`, `client.agents.deleteStrategy(id, strategyId)`
   - `client.agents.startStrategy(id, strategyId)`, `client.agents.stopStrategy(id, strategyId, { reason })`
