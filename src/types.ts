@@ -10074,7 +10074,7 @@ export interface paths {
         put?: never;
         /**
          * Send a message to an agent
-         * @description The message is saved and a run is queued for it: a draft sets itself up from it, any other agent acts on it as its status and mandate allow. The reply arrives in the chat; follow it with /run.
+         * @description The message is saved and a run is queued for it: a draft sets itself up from it, any other agent acts on it as its status and mandate allow. The reply arrives in the chat; follow it with /run. When it is done, look at /questions too: what the agent asks with options is there, not in the reply.
          */
         post: {
             parameters: {
@@ -10204,6 +10204,221 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/agents/{id}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the questions an agent asks you
+         * @description The set still open in its chat, or an empty list. It asks only in a run that answers a message of yours. A new message of yours closes them, and so do newer questions and starting the agent.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The open set of questions, if any */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentQuestions"][];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/questions/{questionId}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer an agent's questions
+         * @description The answers are saved as a message of yours and a run is queued for it, as with /messages.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description ID of the set of questions */
+                    questionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AnswerAgentQuestionsRequest"];
+                };
+            };
+            responses: {
+                /** @description Queued */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentMessageAccepted"];
+                    };
+                };
+                /** @description No LLM selected, or an answer that doesn't fit its question */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or questions not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description The questions are closed, or the agent is still working on something */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/agents/{id}/questions/{questionId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Close an agent's questions without an answer
+         * @description No run starts. The agent hears it on its next one.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Agent ID */
+                    id: number;
+                    /** @description ID of the set of questions */
+                    questionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Closed */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentQuestionsClosed"];
+                    };
+                };
+                /** @description The agent ID, or a value sent with it, isn't valid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Agent or questions not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description The questions are closed already */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                429: components["responses"]["RateLimited"];
+                500: components["responses"]["InternalError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/agents/{id}/run": {
         parameters: {
             query?: never;
@@ -10213,7 +10428,7 @@ export interface paths {
         };
         /**
          * Get the run in progress
-         * @description Whether it is running, whether the agent service picked the run up yet, and its steps so far.
+         * @description Whether it is running, whether the agent service picked the run up yet, and its steps so far. When it ends, its reply is in /messages and what it asks with options in /questions.
          */
         get: {
             parameters: {
@@ -11377,13 +11592,17 @@ export interface paths {
         };
         /**
          * Get an agent's orders
-         * @description Newest first, up to 100. pending_approval waits for you, resting is a limit order that waits for its price.
+         * @description Newest first. pending_approval waits for you, resting is a limit order that waits for its price. For older ones, send the last order's id as before.
          */
         get: {
             parameters: {
                 query?: {
                     /** @description Only these statuses, comma separated (e.g. pending_approval,resting) */
                     status?: string;
+                    /** @description Orders before this order ID */
+                    before?: string;
+                    /** @description Up to 100 (the default) */
+                    limit?: number;
                 };
                 header?: never;
                 path: {
@@ -14100,6 +14319,8 @@ export interface components {
             pendingStrategies?: number;
             /** @description What it asked to do with your strategies, your Data Webhooks or its teammates, waiting for you */
             pendingRequests?: number;
+            /** @description Sets of questions in its chat waiting for you: 0 or 1 (/questions) */
+            pendingQuestions?: number;
             /** @description Bot Webhooks that get its live trades as signals */
             botWebhooks?: number;
             /** @description Size of its memory */
@@ -14304,6 +14525,55 @@ export interface components {
             turnId?: string;
             /** @description Your message's ID */
             messageId?: number;
+        };
+        AgentQuestions: {
+            /** @description ID of the set */
+            id?: string;
+            /** @description The run that asked */
+            turnId?: string;
+            /** @description The questions, in order */
+            steps?: {
+                /** @description The question */
+                question?: string;
+                /** @description A line that explains it */
+                detail?: string | null;
+                /** @description What it offers */
+                options?: {
+                    /** @description The option */
+                    label?: string;
+                    /** @description What it means */
+                    description?: string | null;
+                    /** @description What the agent would take. It goes with it when you skip the question. */
+                    suggested?: boolean;
+                }[];
+                /** @description More than one option can be picked */
+                multiple?: boolean;
+            }[];
+            /**
+             * Format: date-time
+             * @description When it asked
+             */
+            createdAt?: string;
+        };
+        AnswerAgentQuestionsRequest: {
+            /** @description One for each question, in order. null: skipped. */
+            answers: ({
+                /** @description The options you pick, by their place in the list (from 0). One, unless the question allows several. */
+                choices?: number[];
+                /** @description Your own answer: instead of an option, or added to them when the question allows several */
+                custom?: string | null;
+            } | null)[];
+            /** @description IANA timezone, for what "Friday" means while it has no mandate yet */
+            timezone?: string | null;
+        };
+        AgentQuestionsClosed: {
+            /** @description ID of the set */
+            id?: string;
+            /**
+             * @description cancelled
+             * @enum {string}
+             */
+            status?: "cancelled";
         };
         AgentRunStopped: {
             /** @description The run is being stopped */

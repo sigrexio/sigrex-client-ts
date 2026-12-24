@@ -159,6 +159,8 @@ Exposes AI agents that trade on their own within a **mandate**: what they may tr
   - `client.agents.sendMessage(id, { prompt, timezone })` (Queued: the reply arrives in the chat)
   - `client.agents.getRun(id)`, `client.agents.stopRun(id)`
   - `client.agents.listMessages(id, { before, limit })`, `client.agents.listMessageSteps(id, messageId)`
+  - `client.agents.listQuestions(id)` (What it asks you, with options; empty when nothing is open)
+  - `client.agents.answerQuestions(id, questionId, { answers })` (One answer per question, `null` for a skipped one; starts a run), `client.agents.cancelQuestions(id, questionId)`
 - **Mandate**:
   - `client.agents.updateMandate(id, { mandate, mandateVersion, reason })`, `client.agents.listMandateVersions(id)`
   - `client.agents.listChanges(id, { status })`, `client.agents.acceptChange(id, changeId)`, `client.agents.rejectChange(id, changeId, { reason })`
@@ -171,7 +173,7 @@ Exposes AI agents that trade on their own within a **mandate**: what they may tr
   - `client.agents.listRequests(id)`, `client.agents.getRequest(id, requestId)` (With the old and new prompt or code, or the data)
   - `client.agents.acceptRequest(id, requestId)`, `client.agents.rejectRequest(id, requestId, { reason })`
 - **Orders & Positions**:
-  - `client.agents.listOrders(id, { status })`, `client.agents.approveOrder(id, orderId)`, `client.agents.rejectOrder(id, orderId, { reason })`, `client.agents.cancelLimitOrder(id, orderId)` (one that waits for its price: status `resting`)
+  - `client.agents.listOrders(id, { status, before, limit })`, `client.agents.approveOrder(id, orderId)`, `client.agents.rejectOrder(id, orderId, { reason })`, `client.agents.cancelLimitOrder(id, orderId)` (one that waits for its price: status `resting`)
   - `client.agents.listPositions(id, { status })`, `client.agents.getRisk(id)`, `client.agents.getResults(id)`
   - `client.agents.closePosition(id, positionId)` (At the market, in every status; the agent won't open it again on its own), `client.agents.cancelStopOrder(id, positionId, stopId)`
 - **Playbook**: `client.agents.getPlaybook(id)`, `client.agents.publishPlaybook(id, {isPublic: true})`, `client.agents.acceptPlaybook(id, versionId)`, `client.agents.rejectPlaybook(id, versionId)`
@@ -191,10 +193,24 @@ await client.agents.sendMessage(agent.id!, {
   timezone: 'Europe/Berlin',
 });
 
-// Wait for the reply, then read what it drafted
-while ((await client.agents.getRun(agent.id!)).running) {
-  await new Promise((resolve) => setTimeout(resolve, 2000));
+const waitForReply = async () => {
+  while ((await client.agents.getRun(agent.id!)).running) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+};
+await waitForReply();
+
+// It asks for what is missing: let your user answer each question
+// with { choices: [0] }, { custom: 'Their own words' }, or null to skip it
+const [questions] = await client.agents.listQuestions(agent.id!);
+if (questions) {
+  const answers = [];
+  for (const step of questions.steps!) answers.push(await askYourUser(step));
+  await client.agents.answerQuestions(agent.id!, questions.id!, { answers });
+  await waitForReply();
 }
+
+// Read what it drafted
 const { mandate, mandateVersion } = await client.agents.get(agent.id!);
 console.log(mandate?.mode, mandate?.risk);
 
