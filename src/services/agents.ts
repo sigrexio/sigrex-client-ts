@@ -226,7 +226,7 @@ export class AgentsService {
   /**
    * Send a message to an agent
    *
-   * The message is saved and a run is queued for it: a draft sets itself up from it, any other agent acts on it as its status and mandate allow. The reply arrives in the chat; follow it with /run.
+   * The message is saved and a run is queued for it: a draft sets itself up from it, any other agent acts on it as its status and mandate allow. The reply arrives in the chat; follow it with /run. When it is done, look at /questions too: what the agent asks with options is there, not in the reply.
    *
    * WARNING: a running agent acts on the message within its mandate, which can place orders; in live mode this trades with REAL funds.
    */
@@ -256,9 +256,56 @@ export class AgentsService {
       
 
   /**
+   * Get the questions an agent asks you
+   *
+   * The set still open in its chat, or an empty list. It asks only in a run that answers a message of yours. A new message of yours closes them, and so do newer questions and starting the agent.
+   */
+  async listQuestions(id: string | number): Promise<paths['/api/v2/agents/{id}/questions']['get']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/questions']['get']['responses']['200']['content']['application/json']>({
+      method: 'GET',
+      path: `/api/v2/agents/${id}/questions`,
+      
+      
+    });
+  }
+      
+
+  /**
+   * Answer an agent's questions
+   *
+   * The answers are saved as a message of yours and a run is queued for it, as with /messages.
+   *
+   * WARNING: show the user the questions and send only what they answered. A running agent acts on the answers within its mandate, which can place orders; in live mode this trades with REAL funds.
+   */
+  async answerQuestions(id: string | number, questionId: string | number, body: NonNullable<paths['/api/v2/agents/{id}/questions/{questionId}/answer']['post']['requestBody']>['content']['application/json']): Promise<paths['/api/v2/agents/{id}/questions/{questionId}/answer']['post']['responses']['202']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/questions/{questionId}/answer']['post']['responses']['202']['content']['application/json']>({
+      method: 'POST',
+      path: `/api/v2/agents/${id}/questions/${questionId}/answer`,
+      body,
+      
+    });
+  }
+      
+
+  /**
+   * Close an agent's questions without an answer
+   *
+   * No run starts. The agent hears it on its next one.
+   */
+  async cancelQuestions(id: string | number, questionId: string | number): Promise<paths['/api/v2/agents/{id}/questions/{questionId}/cancel']['post']['responses']['200']['content']['application/json']> {
+    return this.client.request<paths['/api/v2/agents/{id}/questions/{questionId}/cancel']['post']['responses']['200']['content']['application/json']>({
+      method: 'POST',
+      path: `/api/v2/agents/${id}/questions/${questionId}/cancel`,
+      
+      
+    });
+  }
+      
+
+  /**
    * Get the run in progress
    *
-   * Whether it is running, whether the agent service picked the run up yet, and its steps so far.
+   * Whether it is running, whether the agent service picked the run up yet, and its steps so far. When it ends, its reply is in /messages and what it asks with options in /questions.
    */
   async getRun(id: string | number): Promise<paths['/api/v2/agents/{id}/run']['get']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/{id}/run']['get']['responses']['200']['content']['application/json']>({
@@ -491,7 +538,7 @@ export class AgentsService {
   /**
    * Get an agent's orders
    *
-   * Newest first, up to 100. pending_approval waits for you, resting is a limit order that waits for its price.
+   * Newest first. pending_approval waits for you, resting is a limit order that waits for its price. For older ones, send the last order's id as before.
    */
   async listOrders(id: string | number, queryParams?: paths['/api/v2/agents/{id}/orders']['get']['parameters']['query']): Promise<paths['/api/v2/agents/{id}/orders']['get']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/{id}/orders']['get']['responses']['200']['content']['application/json']>({
