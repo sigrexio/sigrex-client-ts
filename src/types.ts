@@ -7593,7 +7593,7 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
-                /** @description API key is in use by signal bots */
+                /** @description API key is in use by signal bots, or an agent holds open positions on it */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -9736,7 +9736,7 @@ export interface paths {
             };
         };
         /**
-         * Update an agent's name, LLM and folder
+         * Update an agent's name, LLM, folder and settings
          * @description Only what is sent changes. The mandate has its own route.
          */
         put: {
@@ -11460,7 +11460,7 @@ export interface paths {
         };
         /**
          * Get the Bot Webhooks an agent sends its trades to
-         * @description All your Bot Webhooks; on marks the ones that get this agent's live trades as signals. The agent trades on its own connection either way.
+         * @description All your Bot Webhooks; on marks the ones that get this agent's trades as signals: the live ones, and the paper ones when its paperSignals is on. The agent trades on its own connection either way.
          */
         get: {
             parameters: {
@@ -11524,7 +11524,7 @@ export interface paths {
         get?: never;
         /**
          * Attach a Bot Webhook to an agent, or remove it
-         * @description Every live trade of the agent is then sent there once it filled: BUY or SELL when it opens or adds to a position, and the opposite when the position is closed completely, by a stop-loss or take-profit too. Partial closes and paper trades aren't sent.
+         * @description Every live trade of the agent (and every paper one, when its paperSignals is on) is then sent there once it filled: BUY or SELL when it opens or adds to a position, and the opposite when the position is closed completely, by a stop-loss or take-profit too. Partial closes aren't sent.
          */
         put: {
             parameters: {
@@ -14235,6 +14235,8 @@ export interface components {
             teamId?: number | null;
             /** @description A message from a teammate may start a run of it */
             teamWakes?: boolean;
+            /** @description Its Bot Webhooks (/bot-webhooks) get its paper trades too. false: only its live ones. */
+            paperSignals?: boolean;
             /** @description The agent that created it (access.team) and controls it. null: yours. */
             createdBy?: {
                 /** @description Agent ID */
@@ -14321,7 +14323,7 @@ export interface components {
             pendingRequests?: number;
             /** @description Sets of questions in its chat waiting for you: 0 or 1 (/questions) */
             pendingQuestions?: number;
-            /** @description Bot Webhooks that get its live trades as signals */
+            /** @description Bot Webhooks that get its trades as signals (paperSignals: paper ones too) */
             botWebhooks?: number;
             /** @description Size of its memory */
             storageBytes?: number;
@@ -14363,6 +14365,8 @@ export interface components {
             folderId?: number | null;
             /** @description Whether a message from a teammate may start a run of it. false: it reads the message on its next run. */
             teamWakes?: boolean;
+            /** @description Whether its Bot Webhooks (/bot-webhooks) get its paper trades too: the signal bots there then trade REAL money on them. false: only its live trades. Turned off, they still get the close of a paper position they got the opening of. */
+            paperSignals?: boolean;
         };
         AgentFolder: {
             /** @description Folder ID */
@@ -14635,7 +14639,7 @@ export interface components {
             description?: string | null;
             /** @description The webhook is on. Turned off, its bots get nothing. */
             active?: boolean;
-            /** @description It gets this agent's live trades as signals */
+            /** @description It gets this agent's trades as signals: the live ones, and the paper ones when the agent's paperSignals is on */
             on?: boolean;
             /** @description Active signal bots connected to it, those of people it is shared with included */
             bots?: number;
@@ -14648,7 +14652,7 @@ export interface components {
             lastSentAt?: string | null;
         };
         AgentBotWebhookRequest: {
-            /** @description true: it gets the agent's live trades. false: no new trades, only the close of a position it got the opening of, so its bots don't keep it. */
+            /** @description true: it gets the agent's live trades (and the paper ones, with the agent's paperSignals). false: no new trades, only the close of a position it got the opening of, so its bots don't keep it. */
             on: boolean;
         };
         AgentTeamMember: {

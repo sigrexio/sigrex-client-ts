@@ -143,9 +143,11 @@ export class AgentsService {
       
 
   /**
-   * Update an agent's name, LLM and folder
+   * Update an agent's name, LLM, folder and settings
    *
    * Only what is sent changes. The mandate has its own route.
+   *
+   * WARNING: with paperSignals true the signal bots connected to its Bot Webhooks, those of people they are shared with included, trade REAL money on its paper trades.
    */
   async update(id: string | number, body: NonNullable<paths['/api/v2/agents/{id}']['put']['requestBody']>['content']['application/json']): Promise<paths['/api/v2/agents/{id}']['put']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/{id}']['put']['responses']['200']['content']['application/json']>({
@@ -506,7 +508,7 @@ export class AgentsService {
   /**
    * Get the Bot Webhooks an agent sends its trades to
    *
-   * All your Bot Webhooks; on marks the ones that get this agent's live trades as signals. The agent trades on its own connection either way.
+   * All your Bot Webhooks; on marks the ones that get this agent's trades as signals: the live ones, and the paper ones when its paperSignals is on. The agent trades on its own connection either way.
    */
   async listBotWebhooks(id: string | number): Promise<paths['/api/v2/agents/{id}/bot-webhooks']['get']['responses']['200']['content']['application/json']> {
     return this.client.request<paths['/api/v2/agents/{id}/bot-webhooks']['get']['responses']['200']['content']['application/json']>({
@@ -521,7 +523,7 @@ export class AgentsService {
   /**
    * Attach a Bot Webhook to an agent, or remove it
    *
-   * Every live trade of the agent is then sent there once it filled: BUY or SELL when it opens or adds to a position, and the opposite when the position is closed completely, by a stop-loss or take-profit too. Partial closes and paper trades aren't sent.
+   * Every live trade of the agent (and every paper one, when its paperSignals is on) is then sent there once it filled: BUY or SELL when it opens or adds to a position, and the opposite when the position is closed completely, by a stop-loss or take-profit too. Partial closes aren't sent.
    *
    * WARNING: the signal bots connected to this webhook, those of people it is shared with included, trade REAL money on the agent's signals.
    */

@@ -148,7 +148,7 @@ Exposes AI agents that trade on their own within a **mandate**: what they may tr
 
 - **Agent**:
   - `client.agents.list()`, `client.agents.create(body)`, `client.agents.get(id)`
-  - `client.agents.update(id, body)` (Name, LLM and folder), `client.agents.delete(id)`
+  - `client.agents.update(id, body)` (Name, LLM, folder and settings), `client.agents.delete(id)`
   - `client.agents.getUsage()` (What your plan still allows)
   - `client.agents.start(id, { mandateVersion })`, `client.agents.stop(id, { closeAll, reason })`
 - **Folders**:
@@ -166,6 +166,7 @@ Exposes AI agents that trade on their own within a **mandate**: what they may tr
   - `client.agents.listChanges(id, { status })`, `client.agents.acceptChange(id, changeId)`, `client.agents.rejectChange(id, changeId, { reason })`
   - `client.agents.listDataWebhooks(id)`, `client.agents.updateDataWebhook(id, hookId, { on })`
   - `client.agents.listBotWebhooks(id)`, `client.agents.updateBotWebhook(id, hookId, { on })` (Its live trades go out as signals there)
+  - `client.agents.update(id, { paperSignals: true })` (Its paper trades go there too; the bots then trade real money on them)
 - **Team**:
   - `client.agents.getTeam(id)`, `client.agents.updateTeam(id, { trading, traderAgentId, maxAtRisk, maxDailyLoss, currency })`
   - `client.agents.addTeammate(id, agentId)`, `client.agents.removeTeammate(id, agentId)` (Up to 5 agents; an agent is in one team at most)
@@ -257,7 +258,7 @@ Exposes signal, transaction, data, and error logs. Every method except `get(id)`
   - `client.logs.signal.listHook(hookId, { page, limit })` (Bot hook)
   - `client.logs.signal.listBySource(source, { page, limit })`
   - `client.logs.signal.listBySourceAndId(source, id, { page, limit })`
-  - `source`: `'webhook' | 'email' | 'telegram' | 'llm-session' | 'code-strategy' | 'llm-reaction' | 'code-reaction'`
+  - `source`: `'webhook' | 'email' | 'telegram' | 'llm-session' | 'code-strategy' | 'llm-reaction' | 'code-reaction' | 'mcp' | 'agent'`
 - **Transaction Logs**:
   - `client.logs.transaction.list({ page, limit })`
   - `client.logs.transaction.listSignalBot(type, service, id, { page, limit })` (Signal bot)
